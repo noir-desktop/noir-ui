@@ -6,6 +6,7 @@ load test_helper
 
 GENERATED=(
     "qml/Tokens.qml"
+    "rust/src/css_tokens.rs"
     "rust/src/icons.rs"
     "rust/src/tokens.rs"
 )
