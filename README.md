@@ -2,7 +2,7 @@
 
 Shared visual library for all Noir apps, in QML and Rust.
 
-Status: `0.3.0`, before 1.0. Today it ships the design tokens (palette, syntax roles, motion), the 72 Lucide icons and the shared QML core the Noir apps use. Anything can still change between releases.
+Status: `0.4.0`, before 1.0. Today it ships the design tokens (palette, syntax roles, motion), the 72 Lucide icons, the shared QML core and the stylesheet renderer the Noir apps use. Anything can still change between releases.
 
 ## Why
 
@@ -23,7 +23,7 @@ ln -s ../vendor/noir-ui/qml/Tokens.qml Tokens.qml   # run inside the directory t
 
 ```toml
 [dependencies]
-noir-ui = { git = "https://github.com/noir-desktop/noir-ui", tag = "v0.3.0" }
+noir-ui = { git = "https://github.com/noir-desktop/noir-ui", tag = "v0.4.0" }
 ```
 
 A source tarball holds no submodule contents, so a Rust consumer uses the Cargo dependency, and `cargo fetch --locked` downloads it for packagers.
@@ -60,6 +60,19 @@ import "ui" as Ui
 Ui.Theme.apply({ primary: "#112233" })
 Ui.Motion.configure({ reduce: false, speed: 1, surfaces: {} })
 Ui.Toggle { checked: true }
+```
+
+Render a GTK stylesheet in Rust. `noir_ui::css::render` fills `extras`
+first, then the token placeholders of the variant. A placeholder is the
+snake-case token path (`surface_base`, `ansi_normal_red`); the `_rgb` form
+holds `r, g, b`. Unknown placeholders stay as written:
+
+```rust
+let css = noir_ui::css::render(
+    "window { background: {{surface_base}}; color: {{accent}}; }",
+    noir_ui::css::Variant::Dark,
+    &[("accent", "#F5A623")],
+);
 ```
 
 Read an icon in Rust (one of the 72 Lucide SVGs in `icons/`, by kebab-case name):

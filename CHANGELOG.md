@@ -6,6 +6,12 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14
+
+### Added
+
+- Add a `noir_ui::css` stylesheet renderer with generated per-variant placeholder tables (`surface_base`, `surface_base_rgb`) and `extras` for app values.
+
 ## [0.3.0] - 2026-12-14
 
 ### Added
