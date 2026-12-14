@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # QML singleton (dark, light, motion) generated from the token files.
-# Output: qml/Tokens.qml, qml/qmldir
+# Output: qml/Tokens.qml (qml/qmldir is hand-written)
 
 build_qml() {
     {
@@ -9,5 +9,4 @@ build_qml() {
         jq -r '"  readonly property real riseDistance: \(.riseDistance)", (. | [to_entries[] | select(.key != "riseDistance" and .key != "curve") | "  readonly property int \(.key): \(.value)"] | .[]), "  readonly property string curve: \"\(.curve)\""' "$MOTION"
         printf '%s\n' '}'
     } >"$OUT/qml/Tokens.qml"
-    printf 'singleton Tokens 1.0 Tokens.qml\n' >"$OUT/qml/qmldir"
 }

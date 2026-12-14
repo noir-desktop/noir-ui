@@ -6,7 +6,6 @@ load test_helper
 
 GENERATED=(
     "qml/Tokens.qml"
-    "qml/qmldir"
     "rust/src/icons.rs"
     "rust/src/tokens.rs"
 )
@@ -44,5 +43,15 @@ teardown() {
     grep -q 'readonly property var dark' "$PROJECT_ROOT/qml/Tokens.qml"
     grep -q 'readonly property var light' "$PROJECT_ROOT/qml/Tokens.qml"
     grep -q 'readonly property int cascadeStepMs: 30' "$PROJECT_ROOT/qml/Tokens.qml"
-    grep -q 'singleton Tokens 1.0 Tokens.qml' "$PROJECT_ROOT/qml/qmldir"
+}
+
+@test "qmldir registers every qml file as a singleton" {
+    local f base
+    for f in "$PROJECT_ROOT"/qml/*.qml; do
+        base="$(basename "$f")"
+        grep -q "^singleton ${base%.qml} 1.0 $base\$" "$PROJECT_ROOT/qml/qmldir" || {
+            echo "missing singleton line: $base"
+            return 1
+        }
+    done
 }
