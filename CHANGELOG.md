@@ -6,6 +6,12 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
+### Added
+
+- Add the shared QML core: `Theme` and `Motion` singletons with `apply` and `configure`, and the `Icon`, `Toggle`, `Slider`, `StateRow`, `PanelStateCard`, `PanelPill` and `PanelSection` controls with tests and a component catalog.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

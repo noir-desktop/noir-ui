@@ -2,7 +2,7 @@
 
 Shared visual library for all Noir apps, in QML and Rust.
 
-Status: `0.2.0`, before 1.0. Today it ships the design tokens (palette, syntax roles, motion) and the 72 Lucide icons the Noir apps use. Shared components come next. Anything can still change between releases.
+Status: `0.3.0`, before 1.0. Today it ships the design tokens (palette, syntax roles, motion), the 72 Lucide icons and the shared QML core the Noir apps use. Anything can still change between releases.
 
 ## Why
 
@@ -23,7 +23,7 @@ ln -s ../vendor/noir-ui/qml/Tokens.qml Tokens.qml   # run inside the directory t
 
 ```toml
 [dependencies]
-noir-ui = { git = "https://github.com/noir-desktop/noir-ui", tag = "v0.2.0" }
+noir-ui = { git = "https://github.com/noir-desktop/noir-ui", tag = "v0.3.0" }
 ```
 
 A source tarball holds no submodule contents, so a Rust consumer uses the Cargo dependency, and `cargo fetch --locked` downloads it for packagers.
@@ -46,6 +46,20 @@ use noir_ui::tokens::{dark, motion};
 
 let base = dark::SURFACE_BASE;           // "#0B0B0C"
 let step: u32 = motion::CASCADE_STEP_MS; // 30
+```
+
+Read a shared control in QML through one directory symlink (`ui` links to
+`vendor/noir-ui/qml`). Every control reads `Theme` for color and `Motion`
+for timing; `Theme.apply` recolors at run time and `Motion.configure`
+follows the app config. The full list with properties, signals and examples
+is [docs/components.md](docs/components.md):
+
+```qml
+import "ui" as Ui
+
+Ui.Theme.apply({ primary: "#112233" })
+Ui.Motion.configure({ reduce: false, speed: 1, surfaces: {} })
+Ui.Toggle { checked: true }
 ```
 
 Read an icon in Rust (one of the 72 Lucide SVGs in `icons/`, by kebab-case name):
@@ -72,7 +86,7 @@ Run `cargo` from the consumer's root, because Cargo reads that file from the cur
 ## What is inside
 
 - `tokens/`: the source of truth.
-- `qml/`: the generated `Tokens` singleton and its `qmldir`.
+- `qml/`: the generated `Tokens` singleton plus the hand-written `Theme` and `Motion` singletons, the seven shared controls and `lib/motion.js` (see [docs/components.md](docs/components.md)).
 - `rust/`: the generated crate (`src/tokens.rs`, `src/icons.rs`).
 - `icons/`: the 72 Lucide icons, normalized to one canonical `<svg>` form, with the `LICENSE`.
 - `scripts/`: the generator (`build`, with `qml.sh`, `rust.sh` and shared `jq` helpers in `lib/`).
