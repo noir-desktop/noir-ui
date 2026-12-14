@@ -117,6 +117,14 @@ make test    # token structure, contrast floors, build freshness
 make lint    # shellcheck the scripts
 ```
 
+The [gallery](docs/gallery.md) shows every token, icon and component
+from this checkout before a release is tagged:
+
+```sh
+make gallery-qml    # tokens, theme, icons and component pages
+make gallery-rust   # token tables, icons and styled GTK widgets
+```
+
 QML tests run when `qmltestrunner` is installed, and CI skips them otherwise:
 
 ```sh

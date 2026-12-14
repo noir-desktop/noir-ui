@@ -13,6 +13,14 @@ pub enum Variant {
     Light,
 }
 
+/// Token table of a variant: placeholder names to values, with `_rgb` entries.
+pub fn tokens(variant: Variant) -> &'static [(&'static str, &'static str)] {
+    match variant {
+        Variant::Dark => DARK,
+        Variant::Light => LIGHT,
+    }
+}
+
 /// Fills every `{{key}}` of `extras`, then every token placeholder.
 pub fn render(template: &str, variant: Variant, extras: &[(&str, &str)]) -> String {
     let mut out = String::from(template);

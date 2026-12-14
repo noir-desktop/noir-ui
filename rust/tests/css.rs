@@ -53,3 +53,22 @@ fn unknown_placeholder_stays_unchanged() {
         "{{nope}}"
     );
 }
+
+#[test]
+fn tokens_returns_the_dark_table() {
+    use noir_ui::tokens;
+    let table = noir_ui::css::tokens(Variant::Dark);
+    let accent = table
+        .iter()
+        .find(|(key, _)| *key == "accent_primary")
+        .map(|(_, value)| *value)
+        .expect("dark table holds accent_primary");
+    assert_eq!(accent, tokens::dark::ACCENT_PRIMARY);
+}
+
+#[test]
+fn tokens_light_table_differs_from_dark() {
+    let dark = noir_ui::css::tokens(Variant::Dark);
+    let light = noir_ui::css::tokens(Variant::Light);
+    assert_ne!(dark, light);
+}

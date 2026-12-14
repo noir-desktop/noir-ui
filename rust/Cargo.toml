@@ -6,3 +6,6 @@ edition = "2021"
 [lib]
 name = "noir_ui"
 path = "src/lib.rs"
+
+[dev-dependencies]
+gtk4 = { version = "0.11", features = ["v4_10"] }

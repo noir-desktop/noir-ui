@@ -1,0 +1,55 @@
+#!/bin/sh
+# Point an app at this checkout's QML without a tag.
+# Usage: dev-link <app-dir> on|off
+# `on` pins the app's `ui` symlink aside as `<name>.pin` and links `<name>`
+# at this checkout's `qml`. `off` restores the pin. POSIX sh, no git.
+
+set -eu
+
+usage() {
+    echo "usage: dev-link <app-dir> on|off" >&2
+    exit 2
+}
+
+[ "$#" -eq 2 ] || usage
+APP_DIR=$1
+MODE=$2
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+
+LINK=""
+if [ -e "$APP_DIR/shell/ui" ] || [ -L "$APP_DIR/shell/ui" ]; then
+    LINK="$APP_DIR/shell/ui"
+elif [ -e "$APP_DIR/Components/ui" ] || [ -L "$APP_DIR/Components/ui" ]; then
+    LINK="$APP_DIR/Components/ui"
+else
+    echo "dev-link: no shell/ui or Components/ui in $APP_DIR" >&2
+    exit 1
+fi
+
+case "$MODE" in
+    on)
+        if [ -e "$LINK.pin" ] || [ -L "$LINK.pin" ]; then
+            echo "dev-link: $LINK already linked ($LINK.pin exists)" >&2
+            exit 1
+        fi
+        if [ ! -L "$LINK" ]; then
+            echo "dev-link: $LINK is not a symlink" >&2
+            exit 1
+        fi
+        mv "$LINK" "$LINK.pin"
+        ln -s "$ROOT/qml" "$LINK"
+        echo "dev-link: $LINK now points at $ROOT/qml"
+        ;;
+    off)
+        if [ ! -e "$LINK.pin" ] && [ ! -L "$LINK.pin" ]; then
+            echo "dev-link: no $LINK.pin to restore" >&2
+            exit 1
+        fi
+        rm -f "$LINK"
+        mv "$LINK.pin" "$LINK"
+        echo "dev-link: $LINK restored"
+        ;;
+    *)
+        usage
+        ;;
+esac

@@ -1,0 +1,297 @@
+import QtQuick
+import QtQuick.Controls as Controls
+import QtQuick.Layouts
+import "../ui" as Ui
+import ".." as Gallery
+
+// Controls: Toggle, Slider and PanelPill with every state visible.
+
+Rectangle {
+  color: Ui.Theme.background
+
+  function scrollTo(name) {
+    var map = { "Toggle": toggleSection, "Slider": sliderSection, "PanelPill": pillSection };
+    var item = map[name];
+    if (item) {
+      view.contentItem.contentY = Math.min(item.y, Math.max(0, view.contentHeight - view.availableHeight));
+    }
+  }
+
+  Controls.ScrollView {
+    id: view
+
+    anchors.fill: parent
+    anchors.topMargin: 26
+    anchors.bottomMargin: 26
+    anchors.leftMargin: Math.min(52, Math.round(parent.width * 0.035))
+    anchors.rightMargin: anchors.leftMargin
+    contentWidth: availableWidth
+    Controls.ScrollBar.horizontal.policy: Controls.ScrollBar.AlwaysOff
+    clip: true
+
+    ColumnLayout {
+      width: parent.width
+      spacing: 22
+
+      Gallery.ScreenHeader {
+        crumb: "Controls"
+        title: "Controls"
+        description: "Switches, sliders and actions, with every state visible."
+        sections: ["Toggle", "Slider", "PanelPill"]
+        onSectionClicked: section => scrollTo(section)
+      }
+
+      ColumnLayout {
+        id: toggleSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "Toggle"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "Switch a setting between on and off."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        GridLayout {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          columns: 4
+          columnSpacing: 12
+          rowSpacing: 8
+
+          Repeater {
+            model: [{ label: "Off", checked: false, enabled: true, focus: false }, { label: "On", checked: true, enabled: true, focus: false }, { label: "Disabled", checked: false, enabled: false, focus: false }, { label: "Focus", checked: true, enabled: true, focus: true }]
+
+            ColumnLayout {
+              Layout.fillWidth: true
+              spacing: 4
+
+              Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 74
+                radius: 8
+                color: Ui.Theme.elevated
+                border.width: 1
+                border.color: Ui.Theme.border
+
+                Ui.Toggle {
+                  anchors.centerIn: parent
+                  checked: modelData.checked
+                  enabled: modelData.enabled
+                  Rectangle {
+                    anchors.centerIn: parent
+                    width: parent.width + 8
+                    height: 28
+                    visible: modelData.focus
+                    radius: 14
+                    color: "transparent"
+                    border.width: 2
+                    border.color: Ui.Theme.primary
+                  }
+                }
+              }
+
+              Text {
+                text: modelData.label
+                color: Ui.Theme.mutedForeground
+                font.family: "Inter"
+                font.pixelSize: 12
+              }
+            }
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.Toggle { checked: true; text: \"Reduce motion\" }"
+        }
+      }
+
+      ColumnLayout {
+        id: sliderSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "Slider"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "Adjust a value within a fixed range."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        GridLayout {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          columns: 4
+          columnSpacing: 12
+          rowSpacing: 8
+
+          Repeater {
+            model: [{ label: "0%", value: 0, focus: false }, { label: "50%", value: 0.5, focus: false }, { label: "100%", value: 1, focus: false }, { label: "Focus", value: 0.5, focus: true }]
+
+            ColumnLayout {
+              Layout.fillWidth: true
+              spacing: 4
+
+              Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 74
+                radius: 8
+                color: Ui.Theme.elevated
+                border.width: 1
+                border.color: Ui.Theme.border
+
+                Ui.Slider {
+                  anchors.verticalCenter: parent.verticalCenter
+                  anchors.left: parent.left
+                  anchors.right: parent.right
+                  anchors.leftMargin: 16
+                  anchors.rightMargin: 16
+                  accessibleName: "Volume"
+                  value: modelData.value
+                  Rectangle {
+                    x: (parent.width - 20) * parent.value
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 20
+                    height: 20
+                    visible: modelData.focus
+                    radius: 10
+                    color: "transparent"
+                    border.width: 2
+                    border.color: Ui.Theme.primary
+                  }
+                }
+              }
+
+              Text {
+                text: modelData.label
+                color: Ui.Theme.mutedForeground
+                font.family: "Inter"
+                font.pixelSize: 12
+              }
+            }
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.Slider { value: 0.5; accessibleName: \"Volume\" }"
+        }
+      }
+
+      ColumnLayout {
+        id: pillSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "PanelPill"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "Use a compact action inside a panel."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        GridLayout {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          columns: 3
+          columnSpacing: 12
+          rowSpacing: 8
+
+          Repeater {
+            model: [{ label: "Default", accent: false, enabled: true, focus: false }, { label: "Hover", accent: false, enabled: true, focus: false }, { label: "Accent", accent: true, enabled: true, focus: false }, { label: "Disabled", accent: false, enabled: false, focus: false }, { label: "Focus", accent: false, enabled: true, focus: true }]
+
+            ColumnLayout {
+              Layout.fillWidth: true
+              spacing: 4
+
+              Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 74
+                radius: 8
+                color: Ui.Theme.elevated
+                border.width: 1
+                border.color: Ui.Theme.border
+
+                Ui.PanelPill {
+                  id: pill
+
+                  anchors.centerIn: parent
+                  iconName: "power"
+                  label: "Shut down"
+                  accentBorder: modelData.accent
+                  enabled: modelData.enabled
+                  opacity: enabled ? 1 : 0.45
+
+                  Binding {
+                    target: pill.background
+                    property: "color"
+                    value: Qt.tint(Ui.Theme.elevated, Qt.alpha(Ui.Theme.foreground, 0.1))
+                    when: modelData.label === "Hover"
+                  }
+
+                  Rectangle {
+                    anchors.centerIn: parent
+                    width: parent.width + 4
+                    height: parent.height + 4
+                    visible: modelData.focus
+                    radius: height / 2
+                    color: "transparent"
+                    border.width: 2
+                    border.color: Ui.Theme.primary
+                  }
+                }
+              }
+
+              Text {
+                text: modelData.label
+                color: Ui.Theme.mutedForeground
+                font.family: "Inter"
+                font.pixelSize: 12
+              }
+            }
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.PanelPill { iconName: \"power\"; label: \"Shut down\" }"
+        }
+      }
+    }
+  }
+}

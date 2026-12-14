@@ -6,6 +6,13 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
 
+### Added
+
+- Add a QML gallery (`gallery/`, `make gallery-qml`) with pages for the tokens, the theme, the icons, the motion rules and every shared component, plus a coverage test that fails when a component has no page.
+- Add a GTK4 gallery (`rust/examples/gallery.rs`, `make gallery-rust`) with the token tables, every icon and styled sample widgets, previewing an app stylesheet with `--css <file>` and live reload.
+- Add `noir_ui::css::tokens(variant)` with the rendered placeholder tables, and `scripts/dev-link` to test QML from this checkout inside an app.
+- Restyle both galleries as the six Paper screens (Foundations, Theme, Controls, Panels, Icons, Motion) with header, grouped sidebar and QML snippets; the Rust gallery gains a theme preview with the rendered stylesheet and a timing table.
+
 ## [0.5.0] - 2026-12-14
 
 ### Changed
