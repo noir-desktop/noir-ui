@@ -1,36 +1,24 @@
 import QtQuick
-import QtQuick.Window
 import QtTest
 import "../../qml"
 
 TestCase {
     name: "Icon"
+    when: windowShown
+    visible: true
+    width: 48
+    height: 48
 
-    Component {
-        id: stageFactory
-        Window {
-            id: win
-            visible: true
-            width: 48
-            height: 48
-            property alias icon: icon
-            property alias stage: stage
-            Item {
-                id: stage
-                width: 48
-                height: 48
-                Rectangle {
-                    anchors.fill: parent
-                    color: "black"
-                }
-                Icon {
-                    id: icon
-                    width: 48
-                    height: 48
-                    name: "moon"
-                    tint: "#ff0000"
-                }
-            }
+    Rectangle {
+        id: stage
+        anchors.fill: parent
+        color: "black"
+
+        Icon {
+            id: icon
+            anchors.fill: parent
+            name: "moon"
+            tint: "#ff0000"
         }
     }
 
@@ -42,61 +30,36 @@ TestCase {
     }
 
     function test_loads_known_name() {
-        var win = stageFactory.createObject(null, {})
-        verify(win !== null)
-        tryCompare(win.icon, "imageStatus", Image.Ready, 2000)
-        compare(win.icon.implicitWidth, 16)
-        compare(win.icon.implicitHeight, 16)
-        win.destroy()
+        tryCompare(icon, "imageStatus", Image.Ready)
+        compare(icon.implicitWidth, 16)
+        compare(icon.implicitHeight, 16)
     }
 
     function test_unknown_name_errors() {
-        var icon = unknownFactory.createObject(null, {})
-        verify(icon !== null)
-        tryCompare(icon, "imageStatus", Image.Error, 2000)
-        icon.destroy()
+        ignoreWarning("noir-ui: icon nope-xyz not found")
+        const unknown = createTemporaryObject(unknownFactory, stage)
+        verify(unknown !== null)
+        tryCompare(unknown, "imageStatus", Image.Error)
     }
 
     function test_tints_with_given_color() {
-        var win = stageFactory.createObject(null, {})
-        verify(win !== null)
-        win.requestActivate()
-        tryVerify(function() { return win.active }, 2000)
-        tryCompare(win.icon, "imageStatus", Image.Ready, 2000)
-        var finished = false
-        var foundRed = false
-        var cornerBlack = false
-        var empty = false
-        win.stage.grabToImage(function(result) {
-            try {
-                if (result.image === undefined || result.image.width === 0) {
-                    empty = true
-                } else {
-                    var w = result.image.width
-                    var h = result.image.height
-                    var c0 = result.image.pixelColor(0, 0)
-                    cornerBlack = (c0.r * 255 < 10 && c0.g * 255 < 10 && c0.b * 255 < 10)
-                    for (var y = 0; y < h && !foundRed; y++) {
-                        for (var x = 0; x < w; x++) {
-                            var c = result.image.pixelColor(x, y)
-                            if (c.r * 255 > 200 && c.g * 255 < 60 && c.b * 255 < 60) {
-                                foundRed = true
-                                break
-                            }
-                        }
-                    }
-                }
-            } catch (e) {
-                empty = true
+        if (stage.GraphicsInfo.api === GraphicsInfo.Software)
+            skip("OpacityMask requires a Qt Quick backend with shader support")
+
+        tryCompare(icon, "imageStatus", Image.Ready)
+        verify(waitForRendering(stage))
+        const frame = grabImage(stage)
+        verify(frame.width > 0 && frame.height > 0, "empty stage capture")
+        compare(frame.pixel(0, 0), Qt.rgba(0, 0, 0, 1))
+
+        let foundRed = false
+        for (let y = 0; y < frame.height && !foundRed; ++y) {
+            for (let x = 0; x < frame.width && !foundRed; ++x) {
+                foundRed = frame.red(x, y) > 200 &&
+                           frame.green(x, y) < 60 &&
+                           frame.blue(x, y) < 60
             }
-            finished = true
-        })
-        wait(1500)
-        if (!finished || empty) {
-            skip("grabToImage unavailable offscreen")
         }
         verify(foundRed, "no red pixel in tinted icon")
-        verify(cornerBlack, "corner pixel is not black")
-        win.destroy()
     }
 }
