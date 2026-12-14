@@ -1,0 +1,9 @@
+#!/bin/sh
+# icons-normalize — Read one Lucide SVG from stdin, write the canonical form.
+#
+# Deletes the license comment line and the class attribute, nothing else:
+# no attribute reordering, no value changes. The Lucide static files put
+# each attribute on its own line, so the canonical form keeps that layout.
+#
+# Usage: icons-normalize <in.svg >out.svg
+sed -e '/<!--.*-->/d' -e '/^[[:space:]]*class="[^"]*"[[:space:]]*$/d' -e 's/ class="[^"]*"//'

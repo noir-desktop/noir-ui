@@ -1,5 +1,5 @@
 BATS ?= bats
-SCRIPTS := scripts/build $(wildcard scripts/*.sh)
+SCRIPTS := scripts/build scripts/icons-normalize $(wildcard scripts/*.sh)
 
 .PHONY: build test lint
 
