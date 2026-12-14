@@ -2,7 +2,7 @@
 
 Shared visual library for all Noir apps, in QML and Rust.
 
-Status: `0.1.0`, before 1.0. Today it ships the design tokens (palette, syntax roles, motion). Shared components come next. Anything can still change between releases.
+Status: `0.2.0`, before 1.0. Today it ships the design tokens (palette, syntax roles, motion) and the 72 Lucide icons the Noir apps use. Shared components come next. Anything can still change between releases.
 
 ## Why
 
@@ -23,7 +23,7 @@ ln -s ../vendor/noir-ui/qml/Tokens.qml Tokens.qml   # run inside the directory t
 
 ```toml
 [dependencies]
-noir-ui = { git = "https://github.com/noir-desktop/noir-ui", tag = "v0.1.0" }
+noir-ui = { git = "https://github.com/noir-desktop/noir-ui", tag = "v0.2.0" }
 ```
 
 A source tarball holds no submodule contents, so a Rust consumer uses the Cargo dependency, and `cargo fetch --locked` downloads it for packagers.
@@ -48,6 +48,12 @@ let base = dark::SURFACE_BASE;           // "#0B0B0C"
 let step: u32 = motion::CASCADE_STEP_MS; // 30
 ```
 
+Read an icon in Rust (one of the 72 Lucide SVGs in `icons/`, by kebab-case name):
+
+```rust
+let moon = noir_ui::icons::svg("moon").expect("noir-ui icon set has moon");
+```
+
 | Source file | What it holds | QML | Rust |
 |---|---|---|---|
 | `tokens/palette.json` | Colors per variant (`dark`, `light`): surface, text, accent, ANSI | `Tokens.dark.accent.primary` | `dark::ACCENT_PRIMARY` |
@@ -67,7 +73,8 @@ Run `cargo` from the consumer's root, because Cargo reads that file from the cur
 
 - `tokens/`: the source of truth.
 - `qml/`: the generated `Tokens` singleton and its `qmldir`.
-- `rust/`: the generated crate (`src/tokens.rs`).
+- `rust/`: the generated crate (`src/tokens.rs`, `src/icons.rs`).
+- `icons/`: the 72 Lucide icons, normalized to one canonical `<svg>` form, with the `LICENSE`.
 - `scripts/`: the generator (`build`, with `qml.sh`, `rust.sh` and shared `jq` helpers in `lib/`).
 - `tests/`: `bats` suites. `tests/build.bats` fails when a committed output differs from a fresh build.
 

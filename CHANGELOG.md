@@ -6,6 +6,13 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
+### Added
+
+- Add `icons/` with the 72 Lucide icons the Noir apps use, normalized to one canonical `<svg>` form, with a POSIX `scripts/icons-normalize` and drift tests.
+- Add a `noir_ui::icons` module generated from the icon set, with `ICONS` and `svg(name)`.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added
