@@ -1,0 +1,46 @@
+#!/usr/bin/env bats
+
+# Every generated output is committed and matches a fresh build.
+
+load test_helper
+
+GENERATED=(
+    "qml/Tokens.qml"
+    "qml/qmldir"
+)
+
+setup() {
+    TEST_DIR="$(temp_make)"
+}
+
+teardown() {
+    temp_del "$TEST_DIR"
+}
+
+@test "committed outputs match a fresh build" {
+    run "$PROJECT_ROOT/scripts/build" "$TEST_DIR"
+    assert_success
+
+    local f
+    for f in "${GENERATED[@]}"; do
+        [ -f "$TEST_DIR/$f" ] || { echo "not built: $f"; return 1; }
+        cmp -s "$TEST_DIR/$f" "$PROJECT_ROOT/$f" || {
+            echo "out of date: $f (run make build)"
+            return 1
+        }
+    done
+}
+
+@test "the build is deterministic" {
+    "$PROJECT_ROOT/scripts/build" "$TEST_DIR/a"
+    "$PROJECT_ROOT/scripts/build" "$TEST_DIR/b"
+    diff -r "$TEST_DIR/a" "$TEST_DIR/b"
+}
+
+@test "the singleton exposes both variants and the motion values" {
+    grep -q 'pragma Singleton' "$PROJECT_ROOT/qml/Tokens.qml"
+    grep -q 'readonly property var dark' "$PROJECT_ROOT/qml/Tokens.qml"
+    grep -q 'readonly property var light' "$PROJECT_ROOT/qml/Tokens.qml"
+    grep -q 'readonly property int cascadeStepMs: 30' "$PROJECT_ROOT/qml/Tokens.qml"
+    grep -q 'singleton Tokens 1.0 Tokens.qml' "$PROJECT_ROOT/qml/qmldir"
+}

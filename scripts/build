@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# build — Generate every output under qml/ and rust/ from the token files.
+#
+# Sources of truth:
+#   tokens/palette.json  colors per variant (dark, light)
+#   tokens/syntax.json   syntax roles, as paths into the palette
+#   tokens/motion.json   motion durations and curve
+#
+# Each output lives in scripts/<name>.sh and defines build_<name>, which
+# writes its files under "$OUT/<name>/". tests/build.bats fails when a
+# committed output drifts from a fresh build, so run this after any token edit.
+#
+# Usage: scripts/build [OUT_ROOT]   (default: the repo root)
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+readonly ROOT
+export PALETTE="$ROOT/tokens/palette.json"
+export SYNTAX="$ROOT/tokens/syntax.json"
+export MOTION="$ROOT/tokens/motion.json"
+export OUT="${1:-$ROOT}"
+
+main() {
+    # shellcheck source=/dev/null
+    source "$ROOT/scripts/qml.sh"
+    mkdir -p "$OUT/qml"
+    build_qml
+}
+
+main "$@"
