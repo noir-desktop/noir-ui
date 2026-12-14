@@ -1,6 +1,6 @@
 BATS ?= bats
 QML ?= $(shell command -v qml || echo /usr/lib/qt6/bin/qml)
-SCRIPTS := scripts/build scripts/dev-link scripts/icons-normalize $(wildcard scripts/*.sh)
+SCRIPTS := scripts/build scripts/dev-link scripts/icons-add scripts/icons-normalize $(wildcard scripts/*.sh)
 
 .PHONY: build test test-qml lint gallery-qml gallery-rust
 

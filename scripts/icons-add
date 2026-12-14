@@ -1,0 +1,68 @@
+#!/bin/sh
+# icons-add — Copy Lucide SVGs into icons/ in the canonical form.
+#
+# For each name it reads <source-dir>/<name>.svg, pipes it through
+# scripts/icons-normalize and writes icons/<name>.svg. It writes into the
+# directory named by ICONS_DIR when set, else into icons/ next to this
+# script's parent. It prints one line "added <name>" per icon, prints
+# "icons-add: <name>: <reason>" to stderr for each failure, and exits 1
+# when at least one name failed.
+#
+# Usage: icons-add <source-dir> <name>...
+set -eu
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+NORMALIZE="$SCRIPT_DIR/icons-normalize"
+PARENT="$(cd "$SCRIPT_DIR/.." && pwd)"
+DEST="${ICONS_DIR:-$PARENT/icons}"
+
+if [ "$#" -lt 2 ]; then
+    echo "usage: icons-add <source-dir> <name>..." >&2
+    exit 1
+fi
+
+SRC_DIR="$1"
+shift
+
+if [ ! -d "$SRC_DIR" ]; then
+    echo "icons-add: $SRC_DIR: no such directory" >&2
+    exit 1
+fi
+
+fail=0
+
+is_kebab() {
+    # One or more runs of [a-z0-9] joined by single dashes.
+    case "$1" in
+        '' | *[!a-z0-9-]* | -* | *- | *--*) return 1 ;;
+    esac
+    return 0
+}
+
+# Check every name before touching any file.
+for name in "$@"; do
+    if ! is_kebab "$name"; then
+        echo "icons-add: $name: not kebab-case" >&2
+        fail=1
+    fi
+done
+
+for name in "$@"; do
+    if ! is_kebab "$name"; then
+        continue
+    fi
+    if [ ! -f "$SRC_DIR/$name.svg" ]; then
+        echo "icons-add: $name: no such file in $SRC_DIR" >&2
+        fail=1
+        continue
+    fi
+    if [ -e "$DEST/$name.svg" ]; then
+        echo "icons-add: $name: already exists" >&2
+        fail=1
+        continue
+    fi
+    "$NORMALIZE" <"$SRC_DIR/$name.svg" >"$DEST/$name.svg"
+    echo "added $name"
+done
+
+exit "$fail"

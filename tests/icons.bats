@@ -40,6 +40,34 @@ for path in glob.glob(sys.argv[1] + '/*.svg'):
 EOF
 }
 
+@test "icons-add: copies lucide files in canonical form" {
+    local dest="$BATS_TEST_TMPDIR/icons-add-ok"
+    rm -rf "$dest"
+    mkdir -p "$dest"
+    run env ICONS_DIR="$dest" "$PROJECT_ROOT/scripts/icons-add" "$PROJECT_ROOT/tests/fixtures/lucide" alpha beta
+    assert_success
+    [ "$output" = "$(printf 'added alpha\nadded beta')" ]
+    [ -f "$dest/alpha.svg" ]
+    [ -f "$dest/beta.svg" ]
+    grep -q '<!--' "$dest/alpha.svg" && { echo "comment in alpha.svg"; return 1; }
+    grep -q 'class=' "$dest/alpha.svg" && { echo "class in alpha.svg"; return 1; }
+    grep -q 'viewBox="0 0 24 24"' "$dest/alpha.svg"
+    grep -q 'stroke="currentColor"' "$dest/beta.svg"
+}
+
+@test "icons-add: missing source, bad name and existing icon fail without writing" {
+    local dest="$BATS_TEST_TMPDIR/icons-add-fail"
+    rm -rf "$dest"
+    mkdir -p "$dest"
+    printf '<svg></svg>\n' >"$dest/alpha.svg"
+    run env ICONS_DIR="$dest" "$PROJECT_ROOT/scripts/icons-add" "$PROJECT_ROOT/tests/fixtures/lucide" missing BadName a/b alpha
+    assert_failure
+    [ ! -f "$dest/missing.svg" ]
+    [ ! -f "$dest/BadName.svg" ]
+    [ ! -f "$dest/a/b.svg" ]
+    [ "$(cat "$dest/alpha.svg")" = '<svg></svg>' ]
+}
+
 @test "icons-normalize: strips the lucide header and the class line" {
     # The SDDM and some shell files carry this header; the launcher files
     # carry none, so the normalizer must handle both layouts.
