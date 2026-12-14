@@ -1,0 +1,9 @@
+{
+  "riseDistance": 8,
+  "blendMs": 120,
+  "popoverEnterMs": 160,
+  "tabSlideMs": 180,
+  "fadeMs": 120,
+  "cascadeStepMs": 30,
+  "curve": "cubic-bezier(0.16, 1, 0.3, 1)"
+}
