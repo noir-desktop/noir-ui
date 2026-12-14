@@ -78,8 +78,9 @@ Ui.Toggle { checked: true; onToggled: apply() }
 ## Slider
 
 Horizontal slider (24 px hit height). Properties: `accessibleName`,
-`keyStep` (default 0.05, also the `stepSize`). Reads `Theme.border`,
-`Theme.primary` and `Motion`.
+`accessibleDescription` (default `""`, then the screen reader hears the
+value as a percent), `keyStep` (default 0.05, also the `stepSize`). Reads
+`Theme.border`, `Theme.primary` and `Motion`.
 
 ```qml
 Ui.Slider { value: 0.5; onMoved: setVolume(value) }

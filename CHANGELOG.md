@@ -13,6 +13,14 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - Add `noir_ui::css::tokens(variant)` with the rendered placeholder tables, and `scripts/dev-link` to test QML from this checkout inside an app.
 - Restyle both galleries as the six Paper screens (Foundations, Theme, Controls, Panels, Icons, Motion) with header, grouped sidebar and QML snippets; the Rust gallery gains a theme preview with the rendered stylesheet and a timing table.
 
+## [0.6.0] - 2026-12-14
+
+### Added
+
+- Add 24 Lucide icons for the shell plans: `bell`, `bell-off`, `chevron-up`, `battery`, `battery-low`, `battery-medium`, `battery-full`, `battery-charging`, `battery-warning`, `leaf`, `chart-line`, `zap`, `circle-help`, `copy`, `monitor`, `palette`, `panel-top`, `eye-off`, `pin`, `history`, `download`, `newspaper`, `triangle-alert` and `loader-circle`. The set grows from 72 to 96 SVGs.
+- Add `accessibleDescription` to the shared QML `Slider`: empty by default (the screen reader hears the value as a percent), otherwise read as the accessible description.
+- Add a POSIX `scripts/icons-add` that copies Lucide SVGs into `icons/` in the canonical form, with fixture tests.
+
 ## [0.5.0] - 2026-12-14
 
 ### Changed

@@ -8,6 +8,7 @@ Controls.Slider {
   id: root
 
   property string accessibleName: ""
+  property string accessibleDescription: ""
   property real keyStep: 0.05
 
   from: 0
@@ -19,7 +20,7 @@ Controls.Slider {
 
   Accessible.role: Accessible.Slider
   Accessible.name: accessibleName
-  Accessible.description: Math.round(value * 100) + "%"
+  Accessible.description: accessibleDescription !== "" ? accessibleDescription : Math.round(value * 100) + "%"
 
   MouseArea {
     anchors.fill: parent

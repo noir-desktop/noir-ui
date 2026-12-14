@@ -14,6 +14,8 @@ TestCase {
             height: 200
             property alias toggle: toggle
             property alias slider: slider
+            property alias plainSlider: plainSlider
+            property alias describedSlider: describedSlider
             property alias icon: icon
             Toggle {
                 id: toggle
@@ -21,6 +23,17 @@ TestCase {
             Slider {
                 id: slider
                 y: 40
+            }
+            Slider {
+                id: plainSlider
+                y: 120
+                value: 0.15
+            }
+            Slider {
+                id: describedSlider
+                y: 150
+                value: 0.15
+                accessibleDescription: "Battery low warning, 15 percent"
             }
             Icon {
                 id: icon
@@ -63,6 +76,18 @@ TestCase {
         win.slider.forceActiveFocus()
         keyClick(Qt.Key_Right)
         compare(win.slider.value, 0.05)
+        win.destroy()
+    }
+
+    function test_slider_description_defaults_to_percent() {
+        var win = makeStage()
+        compare(win.plainSlider.Accessible.description, "15%")
+        win.destroy()
+    }
+
+    function test_slider_description_uses_accessible_description() {
+        var win = makeStage()
+        compare(win.describedSlider.Accessible.description, "Battery low warning, 15 percent")
         win.destroy()
     }
 

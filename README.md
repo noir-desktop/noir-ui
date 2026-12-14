@@ -2,7 +2,7 @@
 
 Shared visual library for all Noir apps, in QML and Rust.
 
-Status: `0.5.0`, before 1.0. Today it ships the design tokens (palette, syntax roles, motion), the 72 Lucide icons, the shared QML core and the stylesheet renderer the Noir apps use. Anything can still change between releases.
+Status: `0.6.0`, before 1.0. Today it ships the design tokens (palette, syntax roles, motion), the 96 Lucide icons, the shared QML core and the stylesheet renderer the Noir apps use. Anything can still change between releases.
 
 ## Why
 
@@ -25,7 +25,7 @@ QML consumers also need the `qt6-5compat` package at run time, because `Icon` ti
 
 ```toml
 [dependencies]
-noir-ui = { git = "https://github.com/noir-desktop/noir-ui", tag = "v0.5.0" }
+noir-ui = { git = "https://github.com/noir-desktop/noir-ui", tag = "v0.6.0" }
 ```
 
 A source tarball holds no submodule contents, so a Rust consumer uses the Cargo dependency, and `cargo fetch --locked` downloads it for packagers.
@@ -77,7 +77,7 @@ let css = noir_ui::css::render(
 );
 ```
 
-Read an icon in Rust (one of the 72 Lucide SVGs in `icons/`, by kebab-case name):
+Read an icon in Rust (one of the 96 Lucide SVGs in `icons/`, by kebab-case name):
 
 ```rust
 let moon = noir_ui::icons::svg("moon").expect("noir-ui icon set has moon");
@@ -103,7 +103,7 @@ Run `cargo` from the consumer's root, because Cargo reads that file from the cur
 - `tokens/`: the source of truth.
 - `qml/`: the generated `Tokens` singleton plus the hand-written `Theme` and `Motion` singletons, the seven shared controls and `lib/motion.js` (see [docs/components.md](docs/components.md)).
 - `rust/`: the generated crate (`src/tokens.rs`, `src/icons.rs`).
-- `icons/`: the 72 Lucide icons, normalized to one canonical `<svg>` form, with the `LICENSE`.
+- `icons/`: the 96 Lucide icons, normalized to one canonical `<svg>` form, with the `LICENSE`.
 - `scripts/`: the generator (`build`, with `qml.sh`, `rust.sh` and shared `jq` helpers in `lib/`).
 - `tests/`: `bats` suites. `tests/build.bats` fails when a committed output differs from a fresh build.
 
