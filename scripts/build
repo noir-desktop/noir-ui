@@ -23,8 +23,11 @@ export OUT="${1:-$ROOT}"
 main() {
     # shellcheck source=/dev/null
     source "$ROOT/scripts/qml.sh"
-    mkdir -p "$OUT/qml"
+    # shellcheck source=/dev/null
+    source "$ROOT/scripts/rust.sh"
+    mkdir -p "$OUT/qml" "$OUT/rust/src"
     build_qml
+    build_rust
 }
 
 main "$@"
