@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-14
+
+### Added
+
+- Add `tokens/` with the Terminal Noir palette, syntax roles and motion values as the single source of truth.
+- Add a QML `Tokens` singleton generated from the tokens, with `dark` and `light` objects and the motion values.
+- Add a `noir-ui` Rust crate generated from the tokens, with `dark`, `light` and `motion` modules.
+- Add contrast, drift and token-shape tests, plus Qt and Rust consumer tests.
