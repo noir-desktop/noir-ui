@@ -1,8 +1,9 @@
 import QtQuick
-import QtQuick.Effects
+import Qt5Compat.GraphicalEffects
 
 // Lucide SVG icon tinted with a Theme color. Renders nothing and logs one
-// warning per missing name.
+// warning per missing name. The mask renderer keeps the tint visible in
+// the SDDM greeter on X11.
 Item {
   id: root
 
@@ -20,6 +21,7 @@ Item {
     id: sourceImage
 
     anchors.fill: parent
+    fillMode: Image.PreserveAspectFit
     source: root.name ? Qt.resolvedUrl("icons/" + root.name + ".svg") : ""
     visible: false
 
@@ -31,11 +33,18 @@ Item {
     }
   }
 
-  MultiEffect {
+  Rectangle {
+    id: tintRect
+
     anchors.fill: parent
-    source: sourceImage
-    brightness: 1.0
-    colorization: 1.0
-    colorizationColor: root.tint
+    color: root.tint
+    visible: false
+  }
+
+  OpacityMask {
+    anchors.fill: parent
+    source: tintRect
+    maskSource: sourceImage
+    visible: sourceImage.status === Image.Ready
   }
 }

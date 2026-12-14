@@ -53,8 +53,10 @@ Behavior on x { NumberAnimation {
 
 ## Icon
 
-Lucide glyph tinted with a theme color. Properties: `name` (kebab-case),
-`tint` (default `Theme.foreground`), `imageStatus` (test hook). Warns
+Lucide glyph tinted with a theme color through `Qt5Compat.GraphicalEffects`
+`OpacityMask` (needs the `qt6-5compat` package at run time). Properties:
+`name` (kebab-case), `tint` (default `Theme.foreground`), `imageStatus`
+(test hook). Renders nothing when the name is missing or unknown and warns
 `noir-ui: icon <name> not found` once per instance. Reads
 `Theme.foreground`.
 

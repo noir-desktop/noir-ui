@@ -6,6 +6,12 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-14
+
+### Changed
+
+- Tint the shared QML `Icon` with a `Qt5Compat.GraphicalEffects` `OpacityMask` instead of the previous effect, so the tint renders in the SDDM greeter on X11 (needs the `qt6-5compat` package at run time).
+
 ## [0.4.0] - 2026-12-14
 
 ### Added
