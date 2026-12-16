@@ -48,3 +48,35 @@ function bezierCurve(points) {
   }
   return [points[0], points[1], points[2], points[3], 1, 1];
 }
+
+function presetSpec(kind, playful) {
+  var spec;
+  if (kind === "exit") {
+    spec = { msKey: "exitMs", curve: "curveIn" };
+  } else if (kind === "hover") {
+    spec = { msKey: "hoverMs", curve: "outCubic" };
+  } else {
+    spec = { msKey: "enterMs", curve: "curveOut" };
+  }
+  if (playful === true) {
+    spec.curve = "outBack";
+  }
+  return spec;
+}
+
+function easingType(curve, easingEnum) {
+  if (curve === "outCubic") {
+    return easingEnum.OutCubic;
+  }
+  if (curve === "outBack") {
+    return easingEnum.OutBack;
+  }
+  return easingEnum.BezierSpline;
+}
+
+function bezierFor(curve, motion) {
+  if (curve === "curveOut" || curve === "curveIn" || curve === "curveInOut") {
+    return motion[curve];
+  }
+  return [];
+}

@@ -83,6 +83,14 @@ TestCase {
         compare(MotionLogic.bezierCurve([0, 0, NaN, 1]), [0, 0, 1, 1, 1, 1])
     }
 
+    function test_preset_spec() {
+        compare(MotionLogic.presetSpec("enter", false), { msKey: "enterMs", curve: "curveOut" })
+        compare(MotionLogic.presetSpec("exit", false), { msKey: "exitMs", curve: "curveIn" })
+        compare(MotionLogic.presetSpec("hover", false), { msKey: "hoverMs", curve: "outCubic" })
+        compare(MotionLogic.presetSpec("bogus", false), { msKey: "enterMs", curve: "curveOut" })
+        compare(MotionLogic.presetSpec("exit", true).curve, "outBack")
+    }
+
     function test_component_clean() {
         Motion.configure({})
     }
