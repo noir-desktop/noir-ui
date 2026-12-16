@@ -80,3 +80,24 @@ function bezierFor(curve, motion) {
   }
   return [];
 }
+
+function revealPlan(shown, speed, enterMs, exitMs, delayIndex, stepMs) {
+  var target = shown ? 1 : 0;
+  var instant = speed === 0;
+  if (instant) {
+    return { target: target, durationMs: 0, delayMs: 0, instant: true };
+  }
+  var base = shown ? enterMs : exitMs;
+  var idx = delayIndex > 0 ? delayIndex : 0;
+  return {
+    target: target,
+    durationMs: durationMs(base, speed),
+    delayMs: shown ? staggerDelayMs(idx, stepMs, speed) : 0,
+    instant: false
+  };
+}
+
+function remainingMs(duration, current, target) {
+  var c = Math.min(1, Math.max(0, current));
+  return Math.round(duration * Math.abs(target - c));
+}

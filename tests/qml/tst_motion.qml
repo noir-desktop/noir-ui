@@ -91,6 +91,20 @@ TestCase {
         compare(MotionLogic.presetSpec("exit", true).curve, "outBack")
     }
 
+    function test_reveal_plan() {
+        compare(MotionLogic.revealPlan(true, 1, 220, 140, 3, 30), { target: 1, durationMs: 220, delayMs: 90, instant: false })
+        compare(MotionLogic.revealPlan(false, 1, 220, 140, 3, 30), { target: 0, durationMs: 140, delayMs: 0, instant: false })
+        compare(MotionLogic.revealPlan(true, 2, 220, 140, 3, 30), { target: 1, durationMs: 110, delayMs: 45, instant: false })
+        compare(MotionLogic.revealPlan(true, 0, 220, 140, 3, 30), { target: 1, durationMs: 0, delayMs: 0, instant: true })
+        compare(MotionLogic.revealPlan(true, 1, 220, 140, -2, 30).delayMs, 0)
+    }
+
+    function test_remaining_ms() {
+        compare(MotionLogic.remainingMs(220, 0.25, 1), 165)
+        compare(MotionLogic.remainingMs(140, 1, 0), 140)
+        compare(MotionLogic.remainingMs(140, 0.5, 0.5), 0)
+    }
+
     function test_component_clean() {
         Motion.configure({})
     }
