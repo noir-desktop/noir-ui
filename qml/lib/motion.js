@@ -101,3 +101,21 @@ function remainingMs(duration, current, target) {
   var c = Math.min(1, Math.max(0, current));
   return Math.round(duration * Math.abs(target - c));
 }
+
+function sampleCurve(points, count) {
+  var c = bezierCurve(points);
+  var x1 = c[0], y1 = c[1], x2 = c[2], y2 = c[3];
+  var n = count > 0 ? count : 1;
+  var out = [];
+  for (var i = 0; i <= n; i++) {
+    var t = i / n;
+    var u = 1 - t;
+    var tt = t * t;
+    var uu = u * u;
+    var ttt = tt * t;
+    var x = 3 * uu * t * x1 + 3 * u * tt * x2 + ttt;
+    var y = 3 * uu * t * y1 + 3 * u * tt * y2 + ttt;
+    out.push({ x: x, y: y });
+  }
+  return out;
+}

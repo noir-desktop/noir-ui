@@ -105,6 +105,26 @@ TestCase {
         compare(MotionLogic.remainingMs(140, 0.5, 0.5), 0)
     }
 
+    function test_sample_curve() {
+        var pts = MotionLogic.sampleCurve([0.16, 1, 0.3, 1], 24)
+        compare(pts.length, 25)
+        compare(pts[0], { x: 0, y: 0 })
+        compare(pts[24], { x: 1, y: 1 })
+        verify(pts[3].y > 0.3)
+
+        var lin = MotionLogic.sampleCurve([0, 0, 1, 1], 4)
+        compare(lin.length, 5)
+        for (var i = 0; i < lin.length; i++) {
+            verify(Math.abs(lin[i].x - lin[i].y) < 0.01)
+        }
+
+        var bad = MotionLogic.sampleCurve("nope", 4)
+        compare(bad.length, 5)
+        compare(bad[0], { x: 0, y: 0 })
+        compare(bad[4], { x: 1, y: 1 })
+        verify(Math.abs(bad[2].x - 0.5) < 0.01)
+    }
+
     function test_component_clean() {
         Motion.configure({})
     }

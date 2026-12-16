@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import "../ui" as Ui
+import "../ui/lib/motion.js" as MotionLogic
 import ".." as Gallery
 
 // Motion: replayable transitions and the timing tokens.
@@ -13,7 +14,6 @@ Rectangle {
 
   property real selectedSpeed: 1
   property bool reduceMotion: false
-  readonly property var easingCurve: Ui.Tokens.curve.slice(13, -1).split(",").map(Number).concat([1, 1])
 
   function applyConfig() {
     Ui.Motion.configure({ reduce: reduceMotion, speed: selectedSpeed, surfaces: {} });
@@ -212,7 +212,7 @@ Rectangle {
                     to: 1
                     duration: Ui.Motion.duration(Ui.Motion.popoverEnterMs, "popover")
                     easing.type: Easing.BezierSpline
-                    easing.bezierCurve: root.easingCurve
+                    easing.bezierCurve: Ui.Motion.curveOut
                   }
 
                   NumberAnimation {
@@ -222,7 +222,7 @@ Rectangle {
                     to: 0
                     duration: Ui.Motion.duration(Ui.Motion.popoverEnterMs, "popover")
                     easing.type: Easing.BezierSpline
-                    easing.bezierCurve: root.easingCurve
+                    easing.bezierCurve: Ui.Motion.curveOut
                   }
                 }
               }
@@ -346,7 +346,7 @@ Rectangle {
                       to: 1
                       duration: Ui.Motion.duration(Ui.Motion.popoverEnterMs, "popover")
                       easing.type: Easing.BezierSpline
-                      easing.bezierCurve: root.easingCurve
+                      easing.bezierCurve: Ui.Motion.curveOut
                     }
                   }
                 }
@@ -367,6 +367,87 @@ Rectangle {
           }
         }
       }
+
+      ColumnLayout {
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "Curves"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        RowLayout {
+          Layout.fillWidth: true
+          spacing: 12
+
+          Repeater {
+            model: [
+              { name: "curveOut", label: "Enter (expo-out)", points: Ui.Tokens.curveOut },
+              { name: "curveIn", label: "Exit (ease-in)", points: Ui.Tokens.curveIn },
+              { name: "curveInOut", label: "In-Out", points: Ui.Tokens.curveInOut }
+            ]
+
+            Rectangle {
+              required property var modelData
+              objectName: "motionCurve-" + modelData.name
+              Layout.fillWidth: true
+              radius: 12
+              color: Ui.Theme.elevated
+              border.width: 1
+              border.color: Ui.Theme.border
+              implicitHeight: 160
+
+              ColumnLayout {
+                anchors.fill: parent
+                anchors.margins: 12
+                spacing: 8
+
+                Text {
+                  text: modelData.label
+                  color: Ui.Theme.foreground
+                  font.family: "Inter"
+                  font.pixelSize: 13
+                  font.weight: Font.Medium
+                }
+
+                Item {
+                  id: plotArea
+                  Layout.fillWidth: true
+                  Layout.fillHeight: true
+
+                  Repeater {
+                    model: MotionLogic.sampleCurve(modelData.points, 24)
+
+                    Rectangle {
+                      required property var modelData
+                      objectName: "curveDot"
+                      width: 4
+                      height: 4
+                      radius: 2
+                      color: Ui.Theme.primary
+                      x: modelData.x * (plotArea.width - width)
+                      y: (1 - modelData.y) * (plotArea.height - height)
+                    }
+                  }
+                }
+
+                Text {
+                  text: modelData.points.join(", ")
+                  color: Ui.Theme.mutedForeground
+                  font.family: "JetBrains Mono"
+                  font.pixelSize: 11
+                }
+              }
+            }
+          }
+        }
+      }
+
+      Gallery.MotionPresets {}
 
       ColumnLayout {
         Layout.fillWidth: true

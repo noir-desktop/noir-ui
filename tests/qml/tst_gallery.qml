@@ -104,4 +104,81 @@ TestCase {
     compare(staggerText.text, "0 ms");
     page.destroy();
   }
+
+  function countByName(item, name) {
+    var total = item.objectName === name ? 1 : 0;
+    for (var i = 0; i < item.children.length; i++) {
+      total += countByName(item.children[i], name);
+    }
+    return total;
+  }
+
+  function test_motion_curves_and_presets() {
+    var component = Qt.createComponent("../../gallery/pages/MotionScreenPage.qml");
+    tryCompare(component, "status", Component.Ready, 2000);
+    var page = component.createObject(parent, { width: 960, height: 800 });
+    verify(page !== null);
+
+    var curveNames = ["curveOut", "curveIn", "curveInOut"];
+    for (var i = 0; i < curveNames.length; i++) {
+      var card = findByName(page, "motionCurve-" + curveNames[i]);
+      verify(card !== null, "missing card " + curveNames[i]);
+      compare(countByName(card, "curveDot"), 25);
+    }
+
+    var enterMs = findByName(page, "motionEnterMs");
+    var exitMs = findByName(page, "motionExitMs");
+    var hoverMs = findByName(page, "motionHoverMs");
+    verify(enterMs !== null && exitMs !== null && hoverMs !== null);
+    compare(enterMs.text, "220 ms");
+    compare(exitMs.text, "140 ms");
+    compare(hoverMs.text, "120 ms");
+
+    page.selectedSpeed = 2;
+    page.applyConfig();
+    compare(enterMs.text, "110 ms");
+    compare(exitMs.text, "70 ms");
+    compare(hoverMs.text, "60 ms");
+
+    page.reduceMotion = true;
+    page.applyConfig();
+    compare(enterMs.text, "0 ms");
+    compare(exitMs.text, "0 ms");
+    compare(hoverMs.text, "0 ms");
+
+    page.reduceMotion = false;
+    page.selectedSpeed = 1;
+    page.applyConfig();
+
+    var replayBtn = findByName(page, "replayButton");
+    var animSwitch = findByName(page, "animatorsSwitch");
+    verify(replayBtn !== null && animSwitch !== null);
+    replayBtn.clicked();
+    animSwitch.toggle();
+    replayBtn.clicked();
+
+    var demoBox = findByName(page, "demoBox");
+    var kindEnter = findByName(page, "kindEnter");
+    var kindExit = findByName(page, "kindExit");
+    var kindHover = findByName(page, "kindHover");
+    verify(demoBox !== null && kindEnter !== null && kindExit !== null && kindHover !== null);
+
+    var startX = demoBox.x;
+    kindEnter.clicked();
+    tryVerify(function() { return demoBox.x !== startX; }, 1000);
+    var enterX = demoBox.x;
+    kindExit.clicked();
+    tryVerify(function() { return demoBox.x !== enterX; }, 1000);
+    var exitX = demoBox.x;
+    kindHover.clicked();
+    tryVerify(function() { return demoBox.x !== exitX; }, 1000);
+
+    var swatch = findByName(page, "swatch");
+    verify(swatch !== null);
+    var initialColor = swatch.color.toString();
+    swatch.parent.clicked();
+    tryVerify(function() { return swatch.color.toString() !== initialColor; }, 1000);
+
+    page.destroy();
+  }
 }

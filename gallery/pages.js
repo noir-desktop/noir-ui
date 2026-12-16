@@ -26,5 +26,6 @@ var PAGES = [
     anchors: ["Icon library", "Icon"], covers: ["Icon"] },
   { id: "motion", label: "Motion", file: "MotionScreenPage.qml", icon: "audio-waveform",
     title: "Motion", description: "Preview Noir transitions and tune how quickly they play.",
-    anchors: ["Transitions", "Timing tokens"], covers: [] }
+    anchors: ["Transitions", "Curves", "Presets", "Timing tokens"],
+    covers: ["Reveal", "EaseNumber", "EaseColor"] }
 ];
