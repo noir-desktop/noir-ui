@@ -53,13 +53,13 @@ TestCase {
     verify(controls !== null, "Controls must have a named keyboard target");
     controls.forceActiveFocus(Qt.TabFocusReason);
     keyClick(Qt.Key_Space);
-    compare(gallery.currentIndex, 2);
+    compare(gallery.currentIndex, 3);
     tryCompare(findByName(gallery, "gallery-page-loader"), "status", Loader.Ready);
   }
 
   function test_icons_catalog_loads_and_filters() {
     var gallery = createTemporaryObject(galleryView, parent);
-    gallery.currentIndex = 4;
+    gallery.currentIndex = 5;
     var loader = findByName(gallery, "gallery-page-loader");
     tryCompare(loader, "status", Loader.Ready);
     var count = findByName(loader.item, "gallery-icon-count");
@@ -72,7 +72,7 @@ TestCase {
 
   function test_motion_replays_the_rise_and_stagger() {
     var gallery = createTemporaryObject(galleryView, parent);
-    gallery.currentIndex = 5;
+    gallery.currentIndex = 6;
     var loader = findByName(gallery, "gallery-page-loader");
     tryCompare(loader, "status", Loader.Ready);
     var rise = findByName(loader.item, "gallery-motion-rise-preview");
@@ -179,6 +179,27 @@ TestCase {
     swatch.parent.clicked();
     tryVerify(function() { return swatch.color.toString() !== initialColor; }, 1000);
 
+    page.destroy();
+  }
+
+  function test_shape_page_shows_samples() {
+    var component = Qt.createComponent("../../gallery/pages/ShapePage.qml");
+    tryCompare(component, "status", Component.Ready, 2000);
+    var page = component.createObject(parent, { width: 960, height: 800 });
+    verify(page !== null);
+
+    var corner = findByName(page, "gallery-shape-corner");
+    var card = findByName(page, "gallery-shape-card");
+    var pill = findByName(page, "gallery-shape-pill");
+    var ring0 = findByName(page, "gallery-shape-ring-0");
+    var ring8 = findByName(page, "gallery-shape-ring-8");
+    var ring16 = findByName(page, "gallery-shape-ring-16");
+    verify(corner !== null && card !== null && pill !== null);
+    verify(ring0 !== null && ring8 !== null && ring16 !== null);
+
+    compare(card.radius, Tokens.radiusCard);
+    compare(pill.radius, Tokens.radiusPill);
+    compare(ring8.border.width, Tokens.frameBorder);
     page.destroy();
   }
 }

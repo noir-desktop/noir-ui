@@ -2,7 +2,7 @@
 
 Shared visual library for all Noir apps, in QML and Rust.
 
-Status: `0.7.0`, before 1.0. Today it ships the design tokens (palette, syntax roles, motion), the 96 Lucide icons, the shared QML core and the stylesheet renderer the Noir apps use. Anything can still change between releases.
+Status: `0.8.0`, before 1.0. Today it ships the design tokens (palette, syntax roles, motion, shape), the 96 Lucide icons, the shared QML core and the stylesheet renderer the Noir apps use. Anything can still change between releases.
 
 ## Why
 
@@ -25,7 +25,7 @@ QML consumers also need the `qt6-5compat` package at run time, because `Icon` ti
 
 ```toml
 [dependencies]
-noir-ui = { git = "https://github.com/noir-desktop/noir-ui", tag = "v0.7.0" }
+noir-ui = { git = "https://github.com/noir-desktop/noir-ui", tag = "v0.8.0" }
 ```
 
 A source tarball holds no submodule contents, so a Rust consumer uses the Cargo dependency, and `cargo fetch --locked` downloads it for packagers.
@@ -88,6 +88,7 @@ let moon = noir_ui::icons::svg("moon").expect("noir-ui icon set has moon");
 | `tokens/palette.json` | Colors per variant (`dark`, `light`): surface, text, accent, ANSI | `Tokens.dark.accent.primary` | `dark::ACCENT_PRIMARY` |
 | `tokens/syntax.json` | Syntax roles as paths into the palette | used by the checks and by the ports in `noir-ports` | not generated |
 | `tokens/motion.json` | Durations (`enterMs`, `exitMs`, `hoverMs`, etc.), rise distance, overshoot, spring values and easing curves (`curve`, `curveOut`, `curveIn`, `curveInOut`) | `Tokens.enterMs`, `Tokens.curveOut`, `Tokens.overshoot` | `motion::ENTER_MS`, `motion::CURVE_OUT`, `motion::OVERSHOOT` |
+| `tokens/shape.json` | Corner radii (`radiusFrame`, `radiusCard`, `radiusPill`) and frame ring limits (`frameBorder`, `frameBorderMax`, `frameRadiusMax`); CSS placeholders carry `px` (`{{radius_frame}}`, `{{radius_card}}`, `{{radius_pill}}`, `{{frame_border}}`) | `Tokens.radiusFrame`, `Tokens.radiusPill` | `shape::RADIUS_FRAME`, `shape::FRAME_BORDER` |
 
 To develop a Rust consumer against a sibling checkout, override the source in the consumer's `.cargo/config.toml` (not committed):
 

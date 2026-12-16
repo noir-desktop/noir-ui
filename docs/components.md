@@ -29,6 +29,8 @@ applies to `faintForeground` and `mutedForeground`.
 `configure({ reduce, speed, surfaces })` matches the shell `Config.motion`
 shape; the default is no reduction at speed 1.
 
+`Tokens` also exposes the six shape integers from `tokens/shape.json`: `radiusFrame` (26), `radiusCard` (16), `radiusPill` (9999), `frameBorder` (8), `frameBorderMax` (24) and `frameRadiusMax` (40). `PanelPill`, `Slider` track and `StateRow` action button use `Tokens.radiusPill`; `StateRow` row, `PanelStateCard` and `PanelSection` keep `12`; `Toggle` and `Slider` thumb/focus ring keep their fixed circle radii.
+
 ## Theme
 
 Singleton with the 14 colors, `variant`, `apply(colors)` and `reset()`.

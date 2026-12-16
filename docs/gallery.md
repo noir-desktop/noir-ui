@@ -6,7 +6,7 @@ tagging a release. No consumer rebuild is needed to see a change.
 ## QML gallery
 
 Shows the six Paper screens (Foundations, Theme, Controls, Panels,
-Icons, Motion) with the header, the grouped sidebar and QML snippets
+Icons, Motion) plus the Shape reference page with the header, the grouped sidebar and QML snippets
 under every demo.
 
 ```sh

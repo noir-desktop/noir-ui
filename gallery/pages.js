@@ -1,7 +1,7 @@
 .pragma library
 
 var GROUPS = [
-  { label: "Reference", pages: ["foundations", "theme"] },
+  { label: "Reference", pages: ["foundations", "theme", "shape"] },
   { label: "Components", pages: ["controls", "panels"] },
   { label: "Assets & behavior", pages: ["icons", "motion"] }
 ];
@@ -13,6 +13,9 @@ var PAGES = [
   { id: "theme", label: "Theme", file: "ThemeScreenPage.qml", icon: "sun",
     title: "Theme", description: "Compare the Terminal Noir variants on the same components.",
     anchors: ["Live preview", "Paper colors"], covers: [] },
+  { id: "shape", label: "Shape", file: "ShapePage.qml", icon: "app-window",
+    title: "Shape", description: "Corner radii and frame ring limits shared across QML and GTK.",
+    anchors: ["Frame corner", "Card", "Pill", "Frame border"], covers: [] },
   { id: "controls", label: "Controls", file: "ControlsPage.qml", icon: "settings",
     title: "Controls", description: "Switches, sliders and actions, with every state visible.",
     anchors: ["Toggle", "Slider", "PanelPill"],

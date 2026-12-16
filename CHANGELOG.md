@@ -6,6 +6,17 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-16
+
+### Added
+
+- Add `tokens/shape.json` (`radiusFrame`, `radiusCard`, `radiusPill`, `frameBorder`, `frameBorderMax`, `frameRadiusMax`) generated into `qml/Tokens.qml`, `rust/src/tokens.rs` (`tokens::shape`) and four `px` CSS placeholders (`radius_frame`, `radius_card`, `radius_pill`, `frame_border`).
+- Add the Shape reference page (`gallery/pages/ShapePage.qml`) to the QML gallery.
+
+### Changed
+
+- Use `Tokens.radiusPill` in `PanelPill`, `Slider` track and `StateRow` action button.
+
 ## [0.7.0] - 2026-12-16
 
 ### Added
