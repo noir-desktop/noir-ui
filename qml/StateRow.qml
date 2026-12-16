@@ -44,14 +44,20 @@ ColumnLayout {
         name: root.iconName
         tint: root.iconTint
 
-        NumberAnimation {
+        RotationAnimator {
+          objectName: "stateSpinner"
           target: stateIcon
-          property: "rotation"
           from: 0
           to: 360
-          duration: 900
+          duration: Motion.duration(Motion.pulseMs, "panel")
+          easing.type: Easing.Linear
           loops: Animation.Infinite
           running: root.spinning && root.visible && Motion.speed("panel") !== 0
+          onRunningChanged: {
+            if (!running) {
+              stateIcon.rotation = 0;
+            }
+          }
         }
       }
 

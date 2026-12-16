@@ -43,12 +43,20 @@ ColumnLayout {
         name: card.iconName
         tint: card.iconTint
 
-        NumberAnimation on rotation {
+        RotationAnimator {
+          objectName: "stateSpinner"
+          target: stateIcon
           running: card.visible && card.spinning && Motion.speed("panel") !== 0
           from: 0
           to: 360
-          duration: Motion.duration(900, "panel")
+          duration: Motion.duration(Motion.pulseMs, "panel")
+          easing.type: Easing.Linear
           loops: Animation.Infinite
+          onRunningChanged: {
+            if (!running) {
+              stateIcon.rotation = 0;
+            }
+          }
         }
       }
 

@@ -39,6 +39,17 @@ Controls.AbstractButton {
       border.width: root.visualFocus ? 2 : 0
       border.color: Theme.primary
       opacity: root.enabled ? 1 : 0.4
+
+      EaseColor {
+        id: toggleTrackColorEase
+        objectName: "toggleTrackColor"
+        kind: "hover"
+        surface: "panel"
+      }
+
+      Behavior on color {
+        animation: toggleTrackColorEase
+      }
     }
 
     Rectangle {
@@ -52,11 +63,27 @@ Controls.AbstractButton {
       color: root.checked ? Theme.background : Theme.foreground
       opacity: root.enabled ? 1 : 0.4
 
+      EaseNumber {
+        id: toggleKnobXEase
+        objectName: "toggleKnobX"
+        kind: "enter"
+        playful: true
+        surface: "panel"
+      }
+
       Behavior on x {
-        enabled: Motion.speed("panel") !== 0
-        NumberAnimation {
-          duration: Motion.duration(Motion.blendMs, "panel")
-        }
+        animation: toggleKnobXEase
+      }
+
+      EaseColor {
+        id: toggleKnobColorEase
+        objectName: "toggleKnobColor"
+        kind: "hover"
+        surface: "panel"
+      }
+
+      Behavior on color {
+        animation: toggleKnobColorEase
       }
     }
   }

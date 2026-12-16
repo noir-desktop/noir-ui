@@ -50,11 +50,16 @@ Controls.Slider {
         radius: parent.radius
         color: Theme.primary
 
+        EaseNumber {
+          id: sliderFillEase
+          objectName: "sliderFill"
+          kind: "hover"
+          surface: "panel"
+        }
+
         Behavior on width {
-          enabled: !root.pressed && Motion.speed("panel") !== 0
-          NumberAnimation {
-            duration: Motion.duration(Motion.blendMs, "panel")
-          }
+          enabled: !root.pressed
+          animation: sliderFillEase
         }
       }
     }
@@ -68,11 +73,16 @@ Controls.Slider {
     width: 14
     height: 14
 
+    EaseNumber {
+      id: sliderHandleEase
+      objectName: "sliderHandle"
+      kind: "hover"
+      surface: "panel"
+    }
+
     Behavior on x {
-      enabled: !root.pressed && Motion.speed("panel") !== 0
-      NumberAnimation {
-        duration: Motion.duration(Motion.blendMs, "panel")
-      }
+      enabled: !root.pressed
+      animation: sliderHandleEase
     }
 
     Rectangle {
