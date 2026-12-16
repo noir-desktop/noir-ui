@@ -72,3 +72,18 @@ fn tokens_light_table_differs_from_dark() {
     let light = noir_ui::css::tokens(Variant::Light);
     assert_ne!(dark, light);
 }
+
+#[test]
+fn shape_placeholders_render_in_both_variants() {
+    let template = "{{radius_frame}} {{radius_card}} {{radius_pill}} {{frame_border}}";
+    assert_eq!(render(template, Variant::Dark, &[]), "26px 16px 9999px 8px");
+    assert_eq!(render(template, Variant::Light, &[]), "26px 16px 9999px 8px");
+    assert_eq!(
+        render("{{radius_frame}}", Variant::Dark, &[("radius_frame", "12px")]),
+        "12px"
+    );
+    assert_eq!(
+        render("{{frame_border_max}}", Variant::Dark, &[]),
+        "{{frame_border_max}}"
+    );
+}

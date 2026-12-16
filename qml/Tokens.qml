@@ -24,4 +24,10 @@ QtObject {
   readonly property int enterMs: 220
   readonly property int exitMs: 140
   readonly property int hoverMs: 120
+  readonly property int radiusFrame: 26
+  readonly property int radiusCard: 16
+  readonly property int radiusPill: 9999
+  readonly property int frameBorder: 8
+  readonly property int frameBorderMax: 24
+  readonly property int frameRadiusMax: 40
 }

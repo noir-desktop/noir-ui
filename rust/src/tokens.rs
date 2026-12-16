@@ -89,3 +89,12 @@ pub mod motion {
     pub const EXIT_MS: u32 = 140;
     pub const HOVER_MS: u32 = 120;
 }
+
+pub mod shape {
+    pub const FRAME_BORDER: u32 = 8;
+    pub const FRAME_BORDER_MAX: u32 = 24;
+    pub const FRAME_RADIUS_MAX: u32 = 40;
+    pub const RADIUS_CARD: u32 = 16;
+    pub const RADIUS_FRAME: u32 = 26;
+    pub const RADIUS_PILL: u32 = 9999;
+}

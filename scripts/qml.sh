@@ -20,6 +20,7 @@ build_qml() {
             "  readonly property string curve: \"\(.curve)\"",
             ([to_entries[] | select(.key | is_old | not) | qml_prop] | .[])
         ' "$MOTION"
+        jq -r 'to_entries[] | "  readonly property int \(.key): \(.value)"' "$SHAPE"
         printf '%s\n' '}'
     } >"$OUT/qml/Tokens.qml"
 }

@@ -16,4 +16,13 @@ TestCase {
         compare(Tokens.cascadeStepMs, 30)
         compare(Tokens.riseDistance, 8)
     }
+
+    function test_shape() {
+        compare(Tokens.radiusFrame, 26)
+        compare(Tokens.radiusCard, 16)
+        compare(Tokens.radiusPill, 9999)
+        compare(Tokens.frameBorder, 8)
+        compare(Tokens.frameBorderMax, 24)
+        compare(Tokens.frameRadiusMax, 40)
+    }
 }

@@ -5,6 +5,7 @@
 #   tokens/palette.json  colors per variant (dark, light)
 #   tokens/syntax.json   syntax roles, as paths into the palette
 #   tokens/motion.json   motion durations and curve
+#   tokens/shape.json    corner radii and frame ring limits
 #
 # Each output lives in scripts/<name>.sh and defines build_<name>, which
 # writes its files under "$OUT/<name>/". tests/build.bats fails when a
@@ -18,6 +19,7 @@ readonly ROOT
 export PALETTE="$ROOT/tokens/palette.json"
 export SYNTAX="$ROOT/tokens/syntax.json"
 export MOTION="$ROOT/tokens/motion.json"
+export SHAPE="$ROOT/tokens/shape.json"
 export OUT="${1:-$ROOT}"
 
 main() {

@@ -1,0 +1,8 @@
+{
+  "radiusFrame": 26,
+  "radiusCard": 16,
+  "radiusPill": 9999,
+  "frameBorder": 8,
+  "frameBorderMax": 24,
+  "frameRadiusMax": 40
+}

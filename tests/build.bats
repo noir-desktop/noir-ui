@@ -44,6 +44,7 @@ teardown() {
     grep -q 'readonly property var dark' "$PROJECT_ROOT/qml/Tokens.qml"
     grep -q 'readonly property var light' "$PROJECT_ROOT/qml/Tokens.qml"
     grep -q 'readonly property int cascadeStepMs: 30' "$PROJECT_ROOT/qml/Tokens.qml"
+    grep -q 'readonly property int radiusFrame: 26' "$PROJECT_ROOT/qml/Tokens.qml"
 }
 
 @test "qmldir lists every qml file" {
