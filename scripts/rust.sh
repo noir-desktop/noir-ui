@@ -55,10 +55,20 @@ build_rust() {
                 | "    pub const \($p | join("_") | cname): &str = \"\($c | getpath($p))\";"),
             "}",
             ""),
+        def f64str: tostring | if contains(".") then . else . + ".0" end;
+        def is_real: IN("riseDistance", "overshoot", "springStiffness", "springDamping", "springMass");
+        def is_old: IN("riseDistance", "blendMs", "popoverEnterMs", "tabSlideMs", "fadeMs", "cascadeStepMs", "curve");
+        def rust_const:
+            if (.value | type) == "array" then "    pub const \(.key | cname): [f64; \(.value | length)] = [\(.value | map(f64str) | join(", "))];"
+            elif (.value | type) == "string" then "    pub const \(.key | cname): &str = \"\(.value)\";"
+            elif (.key | is_real) then "    pub const \(.key | cname): f64 = \(.value | f64str);"
+            else "    pub const \(.key | cname): u32 = \(.value);"
+            end;
         "pub mod motion {",
-        "    pub const RISE_DISTANCE: f64 = \($mot[0].riseDistance).0;",
-        ($mot[0] | [to_entries[] | select(.key != "riseDistance" and .key != "curve")] | sort_by(.key) | .[] | "    pub const \(.key | cname): u32 = \(.value);"),
+        "    pub const RISE_DISTANCE: f64 = \($mot[0].riseDistance | f64str);",
+        ($mot[0] | [to_entries[] | select(.key != "riseDistance" and .key != "curve" and (.key | is_old))] | sort_by(.key) | .[] | rust_const),
         "    pub const CURVE: &str = \"\($mot[0].curve)\";",
+        ($mot[0] | [to_entries[] | select(.key | is_old | not)] | .[] | rust_const),
         "}"
     ' >"$OUT/rust/src/tokens.rs"
 }

@@ -36,3 +36,15 @@ function staggerDelayMs(index, stepMs, speed) {
   }
   return Math.round(index * stepMs / speed);
 }
+
+function bezierCurve(points) {
+  if (!Array.isArray(points) || points.length !== 4) {
+    return [0, 0, 1, 1, 1, 1];
+  }
+  for (var i = 0; i < 4; i++) {
+    if (typeof points[i] !== "number" || !isFinite(points[i])) {
+      return [0, 0, 1, 1, 1, 1];
+    }
+  }
+  return [points[0], points[1], points[2], points[3], 1, 1];
+}

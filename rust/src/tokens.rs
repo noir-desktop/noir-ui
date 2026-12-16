@@ -78,4 +78,14 @@ pub mod motion {
     pub const POPOVER_ENTER_MS: u32 = 160;
     pub const TAB_SLIDE_MS: u32 = 180;
     pub const CURVE: &str = "cubic-bezier(0.16, 1, 0.3, 1)";
+    pub const CURVE_OUT: [f64; 4] = [0.16, 1.0, 0.3, 1.0];
+    pub const CURVE_IN: [f64; 4] = [0.7, 0.0, 0.84, 0.0];
+    pub const CURVE_IN_OUT: [f64; 4] = [0.65, 0.0, 0.35, 1.0];
+    pub const OVERSHOOT: f64 = 1.4;
+    pub const SPRING_STIFFNESS: f64 = 3.0;
+    pub const SPRING_DAMPING: f64 = 0.25;
+    pub const SPRING_MASS: f64 = 1.0;
+    pub const ENTER_MS: u32 = 220;
+    pub const EXIT_MS: u32 = 140;
+    pub const HOVER_MS: u32 = 120;
 }

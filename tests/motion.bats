@@ -8,7 +8,7 @@ MOTION="$PROJECT_ROOT/tokens/motion.json"
 
 @test "motion: every duration is a positive integer" {
     local key val
-    for key in blendMs popoverEnterMs tabSlideMs fadeMs cascadeStepMs; do
+    for key in blendMs popoverEnterMs tabSlideMs fadeMs cascadeStepMs enterMs exitMs hoverMs; do
         val="$(jq -r --arg k "$key" '.[$k]' "$MOTION")"
         [[ "$val" =~ ^[1-9][0-9]*$ ]] || { echo "bad duration: $key=$val"; return 1; }
     done
@@ -20,6 +20,36 @@ MOTION="$PROJECT_ROOT/tokens/motion.json"
 
 @test "motion: curve is a cubic-bezier expression" {
     [[ "$(jq -r '.curve' "$MOTION")" =~ ^cubic-bezier\( ]] || return 1
+}
+
+@test "motion: curves are 4-number arrays with x in 0..1" {
+    local key
+    for key in curveOut curveIn curveInOut; do
+        jq -e --arg k "$key" '
+            .[$k] | type == "array" and length == 4
+            and all(.[]; type == "number")
+            and .[0] >= 0 and .[0] <= 1
+            and .[2] >= 0 and .[2] <= 1
+        ' "$MOTION" >/dev/null || { echo "bad curve: $key"; return 1; }
+    done
+}
+
+@test "motion: overshoot is above 1 and spring keys are positive" {
+    jq -e '.overshoot | type == "number" and . > 1' "$MOTION" >/dev/null
+    local key
+    for key in springStiffness springDamping springMass; do
+        jq -e --arg k "$key" '.[$k] | type == "number" and . > 0' "$MOTION" >/dev/null || {
+            echo "bad spring key: $key"
+            return 1
+        }
+    done
+}
+
+@test "motion: curveOut equals the numbers inside curve" {
+    local from_str from_arr
+    from_str="$(jq -r '.curve | sub("^cubic-bezier\\("; "") | sub("\\)$"; "") | split(",") | map(gsub("^ +| +$"; "") | tonumber) | tojson' "$MOTION")"
+    from_arr="$(jq -c '.curveOut' "$MOTION")"
+    [ "$from_str" = "$from_arr" ]
 }
 
 @test "motion: matches the shell and lock values" {

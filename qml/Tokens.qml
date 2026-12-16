@@ -14,4 +14,14 @@ QtObject {
   readonly property int fadeMs: 120
   readonly property int cascadeStepMs: 30
   readonly property string curve: "cubic-bezier(0.16, 1, 0.3, 1)"
+  readonly property var curveOut: [0.16,1,0.3,1]
+  readonly property var curveIn: [0.7,0,0.84,0]
+  readonly property var curveInOut: [0.65,0,0.35,1]
+  readonly property real overshoot: 1.4
+  readonly property real springStiffness: 3.0
+  readonly property real springDamping: 0.25
+  readonly property real springMass: 1.0
+  readonly property int enterMs: 220
+  readonly property int exitMs: 140
+  readonly property int hoverMs: 120
 }

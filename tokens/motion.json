@@ -5,5 +5,15 @@
   "tabSlideMs": 180,
   "fadeMs": 120,
   "cascadeStepMs": 30,
-  "curve": "cubic-bezier(0.16, 1, 0.3, 1)"
+  "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "curveOut": [0.16, 1, 0.3, 1],
+  "curveIn": [0.7, 0, 0.84, 0],
+  "curveInOut": [0.65, 0, 0.35, 1],
+  "overshoot": 1.4,
+  "springStiffness": 3.0,
+  "springDamping": 0.25,
+  "springMass": 1.0,
+  "enterMs": 220,
+  "exitMs": 140,
+  "hoverMs": 120
 }

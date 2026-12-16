@@ -63,6 +63,24 @@ TestCase {
         compare(Motion.fadeMs, Tokens.fadeMs)
         compare(Motion.riseDistance, Tokens.riseDistance)
         compare(Motion.pulseMs, 900)
+        compare(Motion.overshoot, 1.4)
+        compare(Motion.springStiffness, 3)
+        compare(Motion.springDamping, 0.25)
+        compare(Motion.springMass, 1)
+        compare(Motion.enterMs, 220)
+        compare(Motion.exitMs, 140)
+        compare(Motion.hoverMs, 120)
+        compare(Motion.curveOut, [0.16, 1, 0.3, 1, 1, 1])
+        compare(Motion.curveIn, [0.7, 0, 0.84, 0, 1, 1])
+        compare(Motion.curveInOut, [0.65, 0, 0.35, 1, 1, 1])
+    }
+
+    function test_bezier_curve() {
+        compare(MotionLogic.bezierCurve([0.16, 1, 0.3, 1]), [0.16, 1, 0.3, 1, 1, 1])
+        compare(MotionLogic.bezierCurve([1, 2]), [0, 0, 1, 1, 1, 1])
+        compare(MotionLogic.bezierCurve("x"), [0, 0, 1, 1, 1, 1])
+        compare(MotionLogic.bezierCurve([1, 2, 3, "a"]), [0, 0, 1, 1, 1, 1])
+        compare(MotionLogic.bezierCurve([0, 0, NaN, 1]), [0, 0, 1, 1, 1, 1])
     }
 
     function test_component_clean() {
