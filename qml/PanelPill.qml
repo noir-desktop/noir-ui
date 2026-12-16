@@ -56,7 +56,7 @@ Controls.AbstractButton {
   }
 
   background: Rectangle {
-    radius: height / 2
+    radius: Tokens.radiusPill
     color: pill.down ? Theme.neutral : pill.hovered ? Qt.tint(Theme.elevated, Qt.alpha(Theme.foreground, 0.1)) : Qt.tint(Theme.elevated, Qt.alpha(Theme.foreground, 0.05))
     border.width: pill.visualFocus ? 2 : 1
     border.color: pill.visualFocus || pill.accentBorder ? Theme.primary : Theme.border

@@ -40,7 +40,7 @@ Controls.Slider {
       id: track
 
       anchors.fill: parent
-      radius: height / 2
+      radius: Tokens.radiusPill
       color: Theme.border
       opacity: root.enabled ? 1 : 0.4
 

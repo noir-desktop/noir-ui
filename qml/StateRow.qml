@@ -123,7 +123,7 @@ ColumnLayout {
     }
 
     background: Rectangle {
-      radius: stateButton.height / 2
+      radius: Tokens.radiusPill
       color: stateButton.hovered || stateButton.down ? Theme.border : Theme.elevated
       border.width: stateButton.visualFocus ? 2 : root.emphasizeAction ? 1 : 0
       border.color: stateButton.visualFocus ? Theme.foreground : Theme.primary
