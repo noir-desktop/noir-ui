@@ -24,7 +24,7 @@ override set. `reset()` restores the defaults. Without `apply`, `elevated`
 is `surface.elevated`. After one, it derives from `surface`. The same split
 applies to `faintForeground` and `mutedForeground`.
 
-`Motion` holds the six token numbers plus `pulseMs` 900, with `speed(surface)`,
+`Motion` holds the token numbers (`riseDistance`, `blendMs`, `popoverEnterMs`, `tabSlideMs`, `fadeMs`, `cascadeStepMs`, `enterMs`, `exitMs`, `hoverMs`, `overshoot`, `springStiffness`, `springDamping`, `springMass`, `pulseMs` 900) and the six-number Bezier curves (`curveOut`, `curveIn`, `curveInOut`), with `speed(surface)`,
 `duration(baseMs, surface)` and `stagger(index, stepMs, surface)`.
 `configure({ reduce, speed, surfaces })` matches the shell `Config.motion`
 shape; the default is no reduction at speed 1.
@@ -42,13 +42,44 @@ Text { color: Ui.Theme.foreground }
 
 ## Motion
 
-Singleton with the seven numbers, `configure(settings)`, `speed`,
-`duration` and `stagger`. Reads `Tokens` and `qml/lib/motion.js`.
+Singleton with the timing tokens (`enterMs`, `exitMs`, `hoverMs`, `fadeMs`, `blendMs`, `popoverEnterMs`, `tabSlideMs`, `cascadeStepMs`, `riseDistance`, `pulseMs`), overshoot and spring numbers (`overshoot`, `springStiffness`, `springDamping`, `springMass`), and six-number Bezier arrays (`curveOut`, `curveIn`, `curveInOut`), plus `configure(settings)`, `speed`, `duration` and `stagger`. Reads `Tokens` and `qml/lib/motion.js`.
 
 ```qml
 Ui.Motion.configure(Config.motion)
-Behavior on x { NumberAnimation {
-  duration: Ui.Motion.duration(160, "panel") } }
+Behavior on x { Ui.EaseNumber { kind: "hover"; surface: "panel" } }
+```
+
+## Reveal
+
+Fades and translates its children along one axis without relayouting the parent. Properties: `shown` (default `false`), `surface` (default `"panel"`), `axis` (`"x"` or `"y"`, default `"y"`), `distance` (default `Motion.riseDistance`), `delayIndex` (default `0`), `useAnimators` (default `true`), `holder` (alias), `settled` (readonly), `progress` (readonly, 0 to 1), `lastPlan` (readonly). Signal: `finished()`. Reads `Motion`.
+
+```qml
+Ui.Reveal {
+  shown: panel.open
+  surface: "panel"
+  delayIndex: index
+  Text { text: modelData }
+}
+```
+
+## EaseNumber
+
+`NumberAnimation` preset bound to `Motion` tokens and per-surface speed. Properties: `kind` (`"enter"`, `"exit"`, `"hover"`, default `"enter"`), `surface` (default `"panel"`), `playful` (default `false`, uses `Easing.OutBack` with `Motion.overshoot`), `easingType` (readonly). Reads `Motion`.
+
+```qml
+Behavior on x {
+  Ui.EaseNumber { kind: "enter"; playful: true; surface: "panel" }
+}
+```
+
+## EaseColor
+
+`ColorAnimation` preset bound to `Motion` tokens and per-surface speed. Properties: `kind` (`"enter"`, `"exit"`, `"hover"`, default `"enter"`), `surface` (default `"panel"`), `easingType` (readonly). Reads `Motion`.
+
+```qml
+Behavior on color {
+  Ui.EaseColor { kind: "hover"; surface: "panel" }
+}
 ```
 
 ## Icon
@@ -79,8 +110,10 @@ Ui.Toggle { checked: true; onToggled: apply() }
 
 Horizontal slider (24 px hit height). Properties: `accessibleName`,
 `accessibleDescription` (default `""`, then the screen reader hears the
-value as a percent), `keyStep` (default 0.05, also the `stepSize`). Reads
-`Theme.border`, `Theme.primary` and `Motion`.
+value as a percent), `keyStep` (default 0.05, also the `stepSize`). The
+fill keeps a width animation (documented exception: scaling a 6 px bar
+distorts its rounded ends, and it holds no text) using `EaseNumber`
+(`kind: "hover"`). Reads `Theme.border`, `Theme.primary` and `Motion`.
 
 ```qml
 Ui.Slider { value: 0.5; onMoved: setVolume(value) }
