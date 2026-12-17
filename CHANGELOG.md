@@ -6,6 +6,12 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-17
+
+### Fixed
+
+- Rasterize `Ui.Icon` SVGs at 3x the display size (minimum 48 px) so large icons stay sharp instead of upscaling a small cached bitmap.
+
 ## [0.8.0] - 2026-12-16
 
 ### Added

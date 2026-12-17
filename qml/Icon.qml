@@ -22,6 +22,10 @@ Item {
 
     anchors.fill: parent
     fillMode: Image.PreserveAspectFit
+    // Rasterize the SVG above its display size: without this Qt caches a
+    // small bitmap and upscales it, which blurs large icons.
+    sourceSize.width: Math.max(48, Math.ceil(root.width * 3))
+    sourceSize.height: Math.max(48, Math.ceil(root.height * 3))
     source: root.name ? Qt.resolvedUrl("icons/" + root.name + ".svg") : ""
     visible: false
 
