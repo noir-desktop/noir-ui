@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.2](https://github.com/noir-desktop/noir-ui/compare/v0.8.1...v0.8.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **qml:** preserve SVG icon antialiasing ([0c24524](https://github.com/noir-desktop/noir-ui/commit/0c24524755ecacc3ede7364e4d5c3b586dd177e3))
+
 ## [Unreleased]
 
 ## [0.8.1] - 2026-12-17
