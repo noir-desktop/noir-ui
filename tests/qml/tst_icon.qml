@@ -29,6 +29,65 @@ TestCase {
         }
     }
 
+    Component {
+        id: samplingFactory
+        Row {
+            property alias masked: maskedTile
+            property alias reference: referenceTile
+            property alias renderedIcon: smallIcon
+            property alias referenceImage: svg
+            Rectangle {
+                id: maskedTile
+                width: 16
+                height: 16
+                color: "black"
+                Icon {
+                    id: smallIcon
+                    anchors.fill: parent
+                    name: "wifi"
+                    tint: "white"
+                }
+            }
+            Rectangle {
+                id: referenceTile
+                width: 16
+                height: 16
+                color: "white"
+                Image {
+                    id: svg
+                    anchors.fill: parent
+                    source: "../../qml/icons/wifi.svg"
+                    sourceSize.width: width
+                    sourceSize.height: height
+                }
+            }
+        }
+    }
+
+    function test_small_icon_preserves_svg_antialiasing() {
+        if (stage.GraphicsInfo.api === GraphicsInfo.Software)
+            skip("OpacityMask requires a Qt Quick backend with shader support")
+
+        const sample = createTemporaryObject(samplingFactory, stage)
+        verify(sample !== null)
+        tryCompare(sample.renderedIcon, "imageStatus", Image.Ready)
+        tryCompare(sample.referenceImage, "status", Image.Ready)
+        verify(waitForRendering(sample))
+        const masked = grabImage(sample.masked)
+        const reference = grabImage(sample.reference)
+        compare(masked.width, reference.width)
+        compare(masked.height, reference.height)
+
+        let totalError = 0
+        for (let y = 0; y < masked.height; ++y) {
+            for (let x = 0; x < masked.width; ++x) {
+                totalError += Math.abs(masked.red(x, y) - (255 - reference.red(x, y)))
+            }
+        }
+        const meanError = totalError / (masked.width * masked.height)
+        verify(meanError <= 3, "SVG alpha coverage differs from native raster: " + meanError)
+    }
+
     function test_loads_known_name() {
         tryCompare(icon, "imageStatus", Image.Ready)
         compare(icon.implicitWidth, 16)

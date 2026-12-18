@@ -22,10 +22,12 @@ Item {
 
     anchors.fill: parent
     fillMode: Image.PreserveAspectFit
-    // Rasterize the SVG above its display size: without this Qt caches a
-    // small bitmap and upscales it, which blurs large icons.
-    sourceSize.width: Math.max(48, Math.ceil(root.width * 3))
-    sourceSize.height: Math.max(48, Math.ceil(root.height * 3))
+    // Rasterize at the logical display size. Qt applies the screen DPR.
+    // Oversampling here loses SVG edge coverage when OpacityMask samples
+    // the texture down to the item's size.
+    sourceSize.width: Math.max(1, Math.ceil(root.width))
+    sourceSize.height: Math.max(1, Math.ceil(root.height))
+    smooth: true
     source: root.name ? Qt.resolvedUrl("icons/" + root.name + ".svg") : ""
     visible: false
 
