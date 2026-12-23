@@ -21,6 +21,10 @@ Item {
 
   width: parent.width
   implicitHeight: body.implicitHeight
+  // Full-width block: when hosted in a layout (e.g. Card body), the layout
+  // ignores width bindings, so claim the fill explicitly. Ignored outside
+  // layouts, where width: parent.width above applies.
+  Layout.fillWidth: true
 
   Rectangle {
     id: rowFrame

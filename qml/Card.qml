@@ -15,6 +15,9 @@ Item {
 
   width: parent.width
   implicitHeight: frame.implicitHeight
+  // Same full-width contract as Row: survive layout parents (Row, Column
+  // or body slots). Harmless under positioners, where width above applies.
+  Layout.fillWidth: true
 
   Rectangle {
     id: frame
