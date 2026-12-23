@@ -4,13 +4,13 @@ import QtQuick.Layouts
 import "../ui" as Ui
 import ".." as Gallery
 
-// Controls: Toggle, Slider and PanelPill with every state visible.
+// Controls: Avatar, TextField, Toggle, Slider and PanelPill with every state visible.
 
 Rectangle {
   color: Ui.Theme.background
 
   function scrollTo(name) {
-    var map = { "Toggle": toggleSection, "Slider": sliderSection, "PanelPill": pillSection };
+    var map = { "Avatar": avatarSection, "TextField": textFieldSection, "Toggle": toggleSection, "Slider": sliderSection, "PanelPill": pillSection };
     var item = map[name];
     if (item) {
       view.contentItem.contentY = Math.min(item.y, Math.max(0, view.contentHeight - view.availableHeight));
@@ -37,8 +37,152 @@ Rectangle {
         crumb: "Controls"
         title: "Controls"
         description: "Switches, sliders and actions, with every state visible."
-        sections: ["Toggle", "Slider", "PanelPill"]
+        sections: ["Avatar", "TextField", "Toggle", "Slider", "PanelPill"]
         onSectionClicked: section => scrollTo(section)
+      }
+
+      ColumnLayout {
+        id: avatarSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "Avatar"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "Who the surface is talking to, at three sizes."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        GridLayout {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          columns: 3
+          columnSpacing: 12
+          rowSpacing: 8
+
+          Repeater {
+            model: [{ label: "24", size: 24, name: "Ada" }, { label: "32", size: 32, name: "Ada" }, { label: "64", size: 64, name: "Ada" }]
+
+            ColumnLayout {
+              Layout.fillWidth: true
+              spacing: 4
+
+              Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 74
+                radius: 8
+                color: Ui.Theme.elevated
+                border.width: 1
+                border.color: Ui.Theme.border
+
+                Ui.Avatar {
+                  anchors.centerIn: parent
+                  size: modelData.size
+                  fallbackName: modelData.name
+                }
+              }
+
+              Text {
+                text: modelData.label
+                color: Ui.Theme.mutedForeground
+                font.family: "Inter"
+                font.pixelSize: 12
+              }
+            }
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.Avatar { size: 32; fallbackName: \"Ada\" }"
+        }
+      }
+
+      ColumnLayout {
+        id: textFieldSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "TextField"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "One line of input, with a focus ring and an embedded search style."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        GridLayout {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          columns: 2
+          columnSpacing: 12
+          rowSpacing: 8
+
+          Repeater {
+            model: [{ label: "Default", variant: "outlined", icon: "", error: false, clear: false, text: "" }, { label: "Search", variant: "embedded", icon: "search", error: false, clear: false, text: "" }, { label: "Error", variant: "outlined", icon: "", error: true, clear: false, text: "" }, { label: "Clearable", variant: "outlined", icon: "", error: false, clear: true, text: "Hello" }]
+
+            ColumnLayout {
+              Layout.fillWidth: true
+              spacing: 4
+
+              Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 74
+                radius: 8
+                color: Ui.Theme.elevated
+                border.width: 1
+                border.color: Ui.Theme.border
+
+                Ui.TextField {
+                  anchors.verticalCenter: parent.verticalCenter
+                  anchors.left: parent.left
+                  anchors.right: parent.right
+                  anchors.leftMargin: 16
+                  anchors.rightMargin: 16
+                  variant: modelData.variant
+                  iconName: modelData.icon
+                  error: modelData.error
+                  clearable: modelData.clear
+                  text: modelData.text
+                  placeholderText: modelData.label
+                }
+              }
+
+              Text {
+                text: modelData.label
+                color: Ui.Theme.mutedForeground
+                font.family: "Inter"
+                font.pixelSize: 12
+              }
+            }
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.TextField { placeholderText: \"Search\"; variant: \"embedded\"; iconName: \"search\" }"
+        }
       }
 
       ColumnLayout {

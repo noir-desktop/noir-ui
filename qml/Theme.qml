@@ -36,6 +36,8 @@ QtObject {
   readonly property color surface: overrides.surface ?? tokens().surface.raised
   readonly property color elevated: overrides.elevated ?? (pristine ? tokens().surface.elevated : Qt.tint(surface, Qt.alpha(foreground, 0.027)))
   readonly property color border: overrides.border ?? tokens().surface.border
+  readonly property color outline: overrides.outline ?? tokens().surface.outline
+  readonly property color primaryForeground: overrides.primaryForeground ?? tokens().accent.onPrimary
   readonly property color foreground: overrides.foreground ?? tokens().text.primary
   readonly property color mutedForeground: overrides.mutedForeground ?? tokens().text.muted
   readonly property color faintForeground: overrides.faintForeground ?? (pristine ? tokens().text.faint : Qt.alpha(mutedForeground, 0.7))

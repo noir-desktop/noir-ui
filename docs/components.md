@@ -1,6 +1,6 @@
 # Component catalog
 
-Shared QML in `qml/`: two singletons and seven controls. Every control reads
+Shared QML in `qml/`: two singletons and eight controls. Every control reads
 its colors from `Theme` and its timing from `Motion`; no file holds a hex
 literal. An app uses them through one directory symlink:
 
@@ -12,10 +12,13 @@ Ui.Motion.configure({ reduce: false, speed: 1, surfaces: {} })
 
 ## Contracts
 
-`Theme` holds 14 colors: `primary` (`accent.primary`), `secondary`
+`Theme` holds 16 colors: `primary` (`accent.primary`), `secondary`
 (`accent.success`), `tertiary` (`accent.info`), `neutral` (`surface.raised`),
 `background` (`surface.base`), `surface` (`surface.raised`), `elevated`
-(`surface.elevated`), `border` (`surface.border`), `foreground`
+(`surface.elevated`), `border` (`surface.border`), `outline`
+(`surface.outline`), `primaryForeground` (text on primary fills, from
+`accent.onPrimary`; QML reserves `on*` names for signal handlers, so the
+token key stays `onPrimary`), `foreground`
 (`text.primary`), `mutedForeground` (`text.muted`), `faintForeground`
 (`text.faint`), `success` (`accent.success`), `warning` (`accent.warning`),
 `destructive` (`accent.error`). `variant` is `"dark"` by default. `"light"`
@@ -33,7 +36,7 @@ shape; the default is no reduction at speed 1.
 
 ## Theme
 
-Singleton with the 14 colors, `variant`, `apply(colors)` and `reset()`.
+Singleton with the 16 colors, `variant`, `apply(colors)` and `reset()`.
 Reads `Tokens.dark` or `Tokens.light`.
 
 ```qml
@@ -95,6 +98,20 @@ Lucide glyph tinted with a theme color through `Qt5Compat.GraphicalEffects`
 
 ```qml
 Ui.Icon { name: "moon"; tint: Ui.Theme.foreground }
+```
+
+## TextField
+
+Single-line input (32 px tall, Inter 13). Properties: `variant`
+(`"outlined"` with an 8 px radius, `"embedded"` as a pill with a leading
+icon and no rest border), `iconName`, `error` (destructive border at rest),
+`clearable` (shows an `x` button that clears without losing focus).
+`Accessible.name` defaults to `placeholderText`. Reads `Theme.elevated`,
+`Theme.outline`, `Theme.primary`, `Theme.destructive`,
+`Theme.mutedForeground` and `Theme.primaryForeground`.
+
+```qml
+Ui.TextField { placeholderText: "Search"; variant: "embedded"; iconName: "search" }
 ```
 
 ## Toggle

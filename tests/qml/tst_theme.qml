@@ -37,6 +37,31 @@ TestCase {
         compare(String(Theme.faintForeground).toLowerCase(), String(Tokens.dark.text.faint).toLowerCase())
     }
 
+    function test_outline_defaults_to_surface_outline() {
+        Theme.reset()
+        Theme.variant = "dark"
+        compare(String(Theme.outline).toLowerCase(), String(Tokens.dark.surface.outline).toLowerCase())
+        Theme.variant = "light"
+        compare(String(Theme.outline).toLowerCase(), String(Tokens.light.surface.outline).toLowerCase())
+        Theme.variant = "dark"
+    }
+
+    function test_primary_foreground_defaults_to_accent_on_primary() {
+        Theme.reset()
+        Theme.variant = "dark"
+        compare(String(Theme.primaryForeground).toLowerCase(), String(Tokens.dark.accent.onPrimary).toLowerCase())
+        Theme.variant = "light"
+        compare(String(Theme.primaryForeground).toLowerCase(), String(Tokens.light.accent.onPrimary).toLowerCase())
+        Theme.variant = "dark"
+    }
+
+    function test_apply_overrides_outline_and_primary_foreground() {
+        Theme.apply({ outline: "#112233", primaryForeground: "#445566" })
+        compare(String(Theme.outline).toLowerCase(), "#112233")
+        compare(String(Theme.primaryForeground).toLowerCase(), "#445566")
+        Theme.reset()
+    }
+
     function test_component_clean() {
         Theme.reset()
         Theme.variant = "dark"

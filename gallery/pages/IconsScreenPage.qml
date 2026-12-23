@@ -65,13 +65,12 @@ Rectangle {
         columnSpacing: 16
         rowSpacing: 8
 
-        Gallery.GalleryTextField {
+        Ui.TextField {
           Layout.fillWidth: true
           Layout.preferredWidth: 320
           Layout.minimumWidth: 180
           Layout.maximumWidth: 420
           placeholderText: "Filter icons by name"
-          Accessible.name: placeholderText
           onTextChanged: root.filter = text
         }
 

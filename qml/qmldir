@@ -8,6 +8,7 @@ Icon 1.0 Icon.qml
 Avatar 1.0 Avatar.qml
 Toggle 1.0 Toggle.qml
 Slider 1.0 Slider.qml
+TextField 1.0 TextField.qml
 StateRow 1.0 StateRow.qml
 PanelStateCard 1.0 PanelStateCard.qml
 PanelPill 1.0 PanelPill.qml
