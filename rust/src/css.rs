@@ -21,6 +21,13 @@ pub fn tokens(variant: Variant) -> &'static [(&'static str, &'static str)] {
     }
 }
 
+/// Frame primitives (`.noir-button`, `.noir-chip`, `.noir-entry`) rendered
+/// with the variant tokens. GTK styles the widgets; there are no widgets
+/// to share in Rust.
+pub fn primitives(variant: Variant) -> String {
+    render(include_str!("primitives.css"), variant, &[])
+}
+
 /// Fills every `{{key}}` of `extras`, then every token placeholder.
 pub fn render(template: &str, variant: Variant, extras: &[(&str, &str)]) -> String {
     let mut out = String::from(template);

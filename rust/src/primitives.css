@@ -1,0 +1,88 @@
+/* Frame primitives for GTK consumers: buttons, chips and entries.
+ * Rendered by noir_ui::css::primitives; every value is a token. */
+
+.noir-button,
+.noir-chip {
+    min-height: 28px;
+    padding: 0 12px;
+    border: none;
+    border-radius: {{radius_pill}};
+    background-color: {{surface_border}};
+    color: {{text_primary}};
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.noir-button:hover,
+.noir-chip:hover {
+    background-color: mix({{surface_border}}, {{text_primary}}, 0.1);
+}
+
+.noir-button:active,
+.noir-chip:active {
+    background-color: {{surface_raised}};
+}
+
+.noir-button:disabled,
+.noir-chip:disabled {
+    opacity: 0.45;
+}
+
+.noir-button.selected,
+.noir-chip:checked {
+    background-color: rgba({{accent_primary_rgb}}, 0.18);
+    color: {{accent_primary}};
+    font-weight: 600;
+}
+
+.noir-button.selected:hover,
+.noir-chip:checked:hover {
+    background-color: rgba({{accent_primary_rgb}}, 0.26);
+}
+
+.noir-button.primary {
+    background-color: {{accent_primary}};
+    color: {{accent_onPrimary}};
+    font-weight: 600;
+}
+
+.noir-button.primary:hover {
+    background-color: mix({{accent_primary}}, {{text_primary}}, 0.12);
+}
+
+.noir-button.ghost {
+    background-color: transparent;
+}
+
+.noir-entry {
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid {{surface_outline}};
+    border-radius: 8px;
+    background-color: {{surface_elevated}};
+    color: {{text_primary}};
+    caret-color: {{accent_primary}};
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+}
+
+.noir-entry:focus {
+    outline: 2px solid {{accent_primary}};
+    outline-offset: 0;
+    border-color: {{accent_primary}};
+}
+
+.noir-entry.error {
+    border-color: {{accent_error}};
+}
+
+.noir-entry placeholder {
+    color: {{text_muted}};
+    opacity: 1;
+}
+
+.noir-entry selection {
+    background-color: {{accent_primary}};
+    color: {{accent_onPrimary}};
+}

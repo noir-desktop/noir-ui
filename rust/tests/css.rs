@@ -87,3 +87,47 @@ fn shape_placeholders_render_in_both_variants() {
         "{{frame_border_max}}"
     );
 }
+
+#[test]
+fn primitives_hold_button_chip_and_entry_selectors() {
+    let css = noir_ui::css::primitives(Variant::Dark);
+    for selector in [
+        ".noir-button",
+        ".noir-button.selected",
+        ".noir-button.primary",
+        ".noir-chip",
+        ".noir-entry",
+        ".noir-entry:focus",
+    ] {
+        assert!(css.contains(selector), "missing {selector}");
+    }
+    assert!(!css.contains("{{"), "unrendered placeholder left");
+}
+
+#[test]
+fn primitives_entry_focus_ring_and_borderless_button() {
+    let css = noir_ui::css::primitives(Variant::Dark);
+    assert!(
+        css.contains("outline: 2px solid #F5A623"),
+        "focus ring must use the dark accent"
+    );
+    assert!(
+        css.contains("rgba(245, 166, 35, 0.18)"),
+        "selected fill must use the dark accent rgb"
+    );
+    let first_rule = &css[..css.find('}').expect("first rule closes")];
+    assert!(
+        first_rule.contains(".noir-button")
+            && first_rule.contains(".noir-chip")
+            && first_rule.contains("border: none"),
+        "button rests without a border"
+    );
+}
+
+#[test]
+fn primitives_light_comes_from_the_light_tokens() {
+    let css = noir_ui::css::primitives(Variant::Light);
+    assert!(!css.contains("{{"), "unrendered placeholder left");
+    assert!(css.contains("#865700"), "light accent renders");
+    assert!(!css.contains("#F5A623"), "no dark accent leaks into light");
+}

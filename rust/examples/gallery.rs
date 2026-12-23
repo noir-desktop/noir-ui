@@ -21,7 +21,8 @@ use noir_ui::icons;
 const BUILTIN_CSS: &str = include_str!("gallery.css");
 
 fn chrome_stylesheet(variant: Variant) -> String {
-    let mut chrome = css::render(BUILTIN_CSS, variant, &[]);
+    let mut chrome = css::primitives(variant);
+    chrome.push_str(&css::render(BUILTIN_CSS, variant, &[]));
     for (selector, variant) in [
         (".preview-noir", Variant::Dark),
         (".preview-paper", Variant::Light),
@@ -484,16 +485,17 @@ fn icons_page(variant: Variant) -> gtk4::Widget {
         .placeholder_text("Filter icons by name")
         .hexpand(true)
         .build();
+    search.add_css_class("noir-entry");
     search.update_property(&[gtk4::accessible::Property::Label("Filter icons by name")]);
     tools.append(&search);
     let foreground = gtk4::ToggleButton::with_label("Foreground");
-    foreground.add_css_class("gallery-button");
+    foreground.add_css_class("noir-chip");
     foreground.set_active(true);
     let accent = gtk4::ToggleButton::with_label("Accent");
-    accent.add_css_class("gallery-button");
+    accent.add_css_class("noir-chip");
     accent.set_group(Some(&foreground));
     let error = gtk4::ToggleButton::with_label("Destructive");
-    error.add_css_class("gallery-button");
+    error.add_css_class("noir-chip");
     error.set_group(Some(&foreground));
     for button in [&foreground, &accent, &error] {
         tools.append(button);
@@ -716,23 +718,26 @@ fn controls_page() -> gtk4::Widget {
         .placeholder_text("Text entry")
         .hexpand(true)
         .build();
-    entry.add_css_class("gallery-entry");
+    entry.add_css_class("noir-entry");
     let password = gtk4::PasswordEntry::builder()
         .placeholder_text("Password")
         .hexpand(true)
         .build();
-    password.add_css_class("gallery-entry");
+    password.add_css_class("noir-entry");
     entries.append(&entry);
     entries.append(&password);
     form.append(&entries);
     let actions = horizontal(8);
-    actions.append(&button("Plain"));
-    let accent = button("Accent");
-    accent.add_css_class("gallery-accent");
+    let plain = gtk4::Button::with_label("Plain");
+    plain.add_css_class("noir-button");
+    actions.append(&plain);
+    let accent = gtk4::Button::with_label("Accent");
+    accent.add_css_class("noir-button");
+    accent.add_css_class("primary");
     actions.append(&accent);
     for name in ["One", "Two", "Three"] {
         let chip = gtk4::ToggleButton::with_label(name);
-        chip.add_css_class("gallery-button");
+        chip.add_css_class("noir-chip");
         actions.append(&chip);
     }
     form.append(&actions);
