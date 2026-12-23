@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0](https://github.com/noir-desktop/noir-ui/compare/v0.9.0...v0.10.0) (2026-12-23)
+
+
+### Features
+
+* **icons:** add pencil, panel-left, panel-right and rotate-ccw ([1469300](https://github.com/noir-desktop/noir-ui/commit/1469300a804ea7dfbfc78859168f7eb7d5a089d2))
+
 ## [0.9.0](https://github.com/noir-desktop/noir-ui/compare/v0.8.2...v0.9.0) (2026-12-23)
 
 
