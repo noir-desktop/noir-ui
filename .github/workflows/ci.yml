@@ -1,8 +1,11 @@
 name: CI
 
+# `push` covers every branch of this repo. A `pull_request` trigger would also
+# fire for the release-please PR, which the release workflow squash-merges and
+# deletes within seconds, so that run lost its ref and failed without jobs.
 on:
   push:
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   check:
