@@ -5,6 +5,7 @@ EaseNumber 1.0 EaseNumber.qml
 EaseColor 1.0 EaseColor.qml
 Reveal 1.0 Reveal.qml
 Icon 1.0 Icon.qml
+Avatar 1.0 Avatar.qml
 Toggle 1.0 Toggle.qml
 Slider 1.0 Slider.qml
 StateRow 1.0 StateRow.qml
