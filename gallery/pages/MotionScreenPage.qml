@@ -71,8 +71,8 @@ Rectangle {
           Repeater {
             model: [0, 0.5, 1, 2]
 
-            Gallery.GalleryButton {
-              text: String(modelData) + "×"
+            Ui.Button {
+              label: String(modelData) + "×"
               checkable: true
               checked: root.selectedSpeed === modelData
               Controls.ButtonGroup.group: speedGroup
@@ -227,8 +227,8 @@ Rectangle {
                 }
               }
 
-              Gallery.GalleryButton {
-                text: "Replay"
+              Ui.Button {
+                label: "Replay"
                 iconName: "play"
                 objectName: "gallery-motion-rise-replay"
                 Accessible.name: "Replay rise and fade"
@@ -356,8 +356,8 @@ Rectangle {
                 }
               }
 
-              Gallery.GalleryButton {
-                text: "Replay"
+              Ui.Button {
+                label: "Replay"
                 iconName: "play"
                 objectName: "gallery-motion-stagger-replay"
                 Accessible.name: "Replay stagger"

@@ -52,20 +52,20 @@ RowLayout {
     Layout.fillWidth: true
   }
 
-  GalleryButton {
+  Ui.Button {
     readonly property bool dark: Ui.Theme.variant === "dark"
 
     Layout.alignment: Qt.AlignVCenter
-    text: dark ? "Noir" : "Paper"
+    label: dark ? "Noir" : "Paper"
     iconName: dark ? "moon" : "sun"
     Accessible.name: dark ? "Noir theme. Switch to Paper" : "Paper theme. Switch to Noir"
     onClicked: Ui.Theme.variant = dark ? "light" : "dark"
   }
 
-  GalleryButton {
+  Ui.Button {
+    variant: "ghost"
     Layout.alignment: Qt.AlignVCenter
-    text: "GitHub"
-    flat: true
+    label: "GitHub"
     onClicked: Qt.openUrlExternally("https://github.com/noir-desktop/noir-ui")
   }
 }

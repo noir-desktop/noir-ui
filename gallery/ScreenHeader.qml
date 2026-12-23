@@ -69,13 +69,12 @@ ColumnLayout {
     Repeater {
       model: screen.sections.length
 
-      GalleryButton {
+      Ui.Button {
+        variant: (screen.activeSection === section) ? "selected" : "ghost"
         required property int index
         readonly property string section: screen.sections[index]
 
-        text: section
-        flat: true
-        selected: screen.activeSection === section
+        label: section
         onClicked: {
           screen.activeSection = section;
           screen.sectionClicked(section);

@@ -67,9 +67,9 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: 10
 
-        GalleryButton {
+        Ui.Button {
           objectName: "replayButton"
-          text: "Replay"
+          label: "Replay"
           iconName: "play"
           onClicked: {
             revealCol.stageShown = false;
@@ -161,27 +161,27 @@ ColumnLayout {
         RowLayout {
           spacing: 8
 
-          GalleryButton {
+          Ui.Button {
             objectName: "kindEnter"
-            text: "Enter"
+            label: "Enter"
             onClicked: {
               numberDemoCol.activeKind = "enter";
               numberDemoCol.boxX = numberDemoCol.boxX === 0 ? 120 : 0;
             }
           }
 
-          GalleryButton {
+          Ui.Button {
             objectName: "kindExit"
-            text: "Exit"
+            label: "Exit"
             onClicked: {
               numberDemoCol.activeKind = "exit";
               numberDemoCol.boxX = numberDemoCol.boxX === 0 ? 120 : 0;
             }
           }
 
-          GalleryButton {
+          Ui.Button {
             objectName: "kindHover"
-            text: "Hover"
+            label: "Hover"
             onClicked: {
               numberDemoCol.activeKind = "hover";
               numberDemoCol.boxX = numberDemoCol.boxX === 0 ? 120 : 0;

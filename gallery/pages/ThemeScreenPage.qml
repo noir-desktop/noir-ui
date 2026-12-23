@@ -66,8 +66,8 @@ Rectangle {
             id: variantGroup
           }
 
-          Gallery.GalleryButton {
-            text: "Noir"
+          Ui.Button {
+            label: "Noir"
             iconName: "moon"
             checkable: true
             checked: Ui.Theme.variant === "dark"
@@ -75,8 +75,8 @@ Rectangle {
             onClicked: Ui.Theme.variant = "dark"
           }
 
-          Gallery.GalleryButton {
-            text: "Paper"
+          Ui.Button {
+            label: "Paper"
             iconName: "sun"
             checkable: true
             checked: Ui.Theme.variant === "light"
@@ -90,18 +90,18 @@ Rectangle {
         RowLayout {
           spacing: 8
 
-          Gallery.GalleryButton {
-            text: "Apply sample palette"
+          Ui.Button {
+            label: "Apply sample palette"
             onClicked: applySample()
           }
 
-          Gallery.GalleryButton {
-            text: "Apply partial palette"
+          Ui.Button {
+            label: "Apply partial palette"
             onClicked: applyPartial()
           }
 
-          Gallery.GalleryButton {
-            text: "Reset"
+          Ui.Button {
+            label: "Reset"
             iconName: "rotate-cw"
             onClicked: Ui.Theme.reset()
           }

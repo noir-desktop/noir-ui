@@ -1,6 +1,6 @@
 # Component catalog
 
-Shared QML in `qml/`: two singletons and eight controls. Every control reads
+Shared QML in `qml/`: two singletons and eleven controls. Every control reads
 its colors from `Theme` and its timing from `Motion`; no file holds a hex
 literal. An app uses them through one directory symlink:
 
@@ -164,16 +164,46 @@ Ui.PanelStateCard { message: "No signal"; actionLabel: "Retry"
   onActionTriggered: retry() }
 ```
 
-## PanelPill
+## Button
 
-Pill button with an icon and a label (30 px tall). Properties: `iconName`,
-`iconTint`, `label`, `accentBorder`. Reads `Theme.neutral`,
-`Theme.elevated`, `Theme.foreground`, `Theme.primary` and `Theme.border`.
+Frame pill action (28 px `sm`, 32 px `md`; `primary` is 32 px by default).
+Properties: `variant` (`"default"`, `"selected"`, `"primary"`, `"ghost"`),
+`size`, `iconName`, `iconTint`, `label`, `accessibleName` (default
+`label`); `checkable` and `checked` toggle on click like the platform
+button. Rests on `Theme.border`, hovers with a foreground tint, presses
+into `Theme.neutral`; `selected` tints primary at 18%, `primary` fills
+with it and sets the text to `Theme.primaryForeground`. Icon-only buttons
+are circular. Reads `Theme` and `Motion`.
 
 ```qml
-Ui.PanelPill { iconName: "power"; label: "Shut down"
-  onClicked: shutDown() }
+Ui.Button { variant: "primary"; label: "Done"; onClicked: save() }
 ```
+
+## IconButton
+
+Circular icon-only action (28 px `sm`, 32 px `md`) with the Button fill
+and focus ring. `accessibleName` is required: the file does not load
+without it. Reads `Theme` and `Motion`.
+
+```qml
+Ui.IconButton { iconName: "x"; accessibleName: "Clear" }
+```
+
+## Chip
+
+Checkable Button pill (28 px). `checked` is canonical and `selected` is
+its alias; checked applies the selected variant. Reads `Theme` and
+`Motion`.
+
+```qml
+Ui.Chip { label: "Filter"; checked: true }
+```
+
+## PanelPill
+
+Deprecated: use `Button` instead. Thin wrapper mapping `accentBorder`
+onto the selected variant; logs one `PanelPill is deprecated` warning per
+instance. Removed with its last consumer.
 
 ## PanelSection
 

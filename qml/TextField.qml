@@ -69,27 +69,18 @@ Controls.TextField {
 
   }
 
-  MouseArea {
+  IconButton {
     id: clearButton
 
     visible: root.clearable && root.text !== ""
     anchors.right: parent.right
-    anchors.rightMargin: 6
+    anchors.rightMargin: 2
     anchors.verticalCenter: parent.verticalCenter
-    width: 20
-    height: 20
-    cursorShape: Qt.PointingHandCursor
+    iconName: "x"
+    accessibleName: "Clear text"
     onClicked: {
       root.text = "";
       root.forceActiveFocus();
-    }
-
-    Icon {
-      anchors.centerIn: parent
-      width: 12
-      height: 12
-      name: "x"
-      tint: Theme.mutedForeground
     }
   }
 }

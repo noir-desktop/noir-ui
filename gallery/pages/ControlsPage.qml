@@ -10,7 +10,7 @@ Rectangle {
   color: Ui.Theme.background
 
   function scrollTo(name) {
-    var map = { "Avatar": avatarSection, "TextField": textFieldSection, "Toggle": toggleSection, "Slider": sliderSection, "PanelPill": pillSection };
+    var map = { "Avatar": avatarSection, "TextField": textFieldSection, "Button": buttonSection, "IconButton": iconButtonSection, "Chip": chipSection, "Toggle": toggleSection, "Slider": sliderSection, "PanelPill": pillSection };
     var item = map[name];
     if (item) {
       view.contentItem.contentY = Math.min(item.y, Math.max(0, view.contentHeight - view.availableHeight));
@@ -37,7 +37,7 @@ Rectangle {
         crumb: "Controls"
         title: "Controls"
         description: "Switches, sliders and actions, with every state visible."
-        sections: ["Avatar", "TextField", "Toggle", "Slider", "PanelPill"]
+        sections: ["Avatar", "TextField", "Button", "IconButton", "Chip", "Toggle", "Slider", "PanelPill"]
         onSectionClicked: section => scrollTo(section)
       }
 
@@ -182,6 +182,237 @@ Rectangle {
           Layout.fillWidth: true
           Layout.topMargin: 8
           code: "Ui.TextField { placeholderText: \"Search\"; variant: \"embedded\"; iconName: \"search\" }"
+        }
+      }
+
+      ColumnLayout {
+        id: buttonSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "Button"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "One action per pill, in four variants."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        GridLayout {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          columns: 3
+          columnSpacing: 12
+          rowSpacing: 8
+
+          Repeater {
+            model: [{ label: "Default", variant: "default", enabled: true, focus: false }, { label: "Selected", variant: "selected", enabled: true, focus: false }, { label: "Primary", variant: "primary", enabled: true, focus: false }, { label: "Ghost", variant: "ghost", enabled: true, focus: false }, { label: "Disabled", variant: "default", enabled: false, focus: false }, { label: "Focus", variant: "default", enabled: true, focus: true }]
+
+            ColumnLayout {
+              Layout.fillWidth: true
+              spacing: 4
+
+              Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 74
+                radius: 8
+                color: Ui.Theme.elevated
+                border.width: 1
+                border.color: Ui.Theme.border
+
+                Ui.Button {
+                  anchors.centerIn: parent
+                  variant: modelData.variant
+                  label: modelData.label
+                  enabled: modelData.enabled
+                  opacity: enabled ? 1 : 0.45
+
+                  Rectangle {
+                    anchors.centerIn: parent
+                    width: parent.width + 4
+                    height: parent.height + 4
+                    visible: modelData.focus
+                    radius: height / 2
+                    color: "transparent"
+                    border.width: 2
+                    border.color: Ui.Theme.primary
+                  }
+                }
+              }
+
+              Text {
+                text: modelData.label
+                color: Ui.Theme.mutedForeground
+                font.family: "Inter"
+                font.pixelSize: 12
+              }
+            }
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.Button { variant: \"primary\"; label: \"Done\"; onClicked: save() }"
+        }
+      }
+
+      ColumnLayout {
+        id: iconButtonSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "IconButton"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "A circular action with a required accessible name."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        GridLayout {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          columns: 3
+          columnSpacing: 12
+          rowSpacing: 8
+
+          Repeater {
+            model: [{ label: "28", size: "sm", focus: false }, { label: "32", size: "md", focus: false }, { label: "Focus", size: "sm", focus: true }]
+
+            ColumnLayout {
+              Layout.fillWidth: true
+              spacing: 4
+
+              Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 74
+                radius: 8
+                color: Ui.Theme.elevated
+                border.width: 1
+                border.color: Ui.Theme.border
+
+                Ui.IconButton {
+                  anchors.centerIn: parent
+                  size: modelData.size
+                  iconName: "x"
+                  accessibleName: modelData.label
+
+                  Rectangle {
+                    anchors.centerIn: parent
+                    width: parent.width + 4
+                    height: parent.height + 4
+                    visible: modelData.focus
+                    radius: height / 2
+                    color: "transparent"
+                    border.width: 2
+                    border.color: Ui.Theme.primary
+                  }
+                }
+              }
+
+              Text {
+                text: modelData.label
+                color: Ui.Theme.mutedForeground
+                font.family: "Inter"
+                font.pixelSize: 12
+              }
+            }
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.IconButton { iconName: \"x\"; accessibleName: \"Clear\" }"
+        }
+      }
+
+      ColumnLayout {
+        id: chipSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "Chip"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "A checkable pill that toggles itself."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        GridLayout {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          columns: 3
+          columnSpacing: 12
+          rowSpacing: 8
+
+          Repeater {
+            model: [{ label: "On", checked: true, enabled: true }, { label: "Off", checked: false, enabled: true }, { label: "Disabled", checked: false, enabled: false }]
+
+            ColumnLayout {
+              Layout.fillWidth: true
+              spacing: 4
+
+              Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 74
+                radius: 8
+                color: Ui.Theme.elevated
+                border.width: 1
+                border.color: Ui.Theme.border
+
+                Ui.Chip {
+                  anchors.centerIn: parent
+                  label: modelData.label
+                  checked: modelData.checked
+                  enabled: modelData.enabled
+                  opacity: enabled ? 1 : 0.45
+                }
+              }
+
+              Text {
+                text: modelData.label
+                color: Ui.Theme.mutedForeground
+                font.family: "Inter"
+                font.pixelSize: 12
+              }
+            }
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.Chip { label: \"Filter\"; checked: true }"
         }
       }
 

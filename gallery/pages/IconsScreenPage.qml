@@ -82,24 +82,24 @@ Rectangle {
             id: tintGroup
           }
 
-          Gallery.GalleryButton {
-            text: "Foreground"
+          Ui.Button {
+            label: "Foreground"
             checkable: true
             checked: root.tintKey === "foreground"
             Controls.ButtonGroup.group: tintGroup
             onClicked: root.tintKey = "foreground"
           }
 
-          Gallery.GalleryButton {
-            text: "Accent"
+          Ui.Button {
+            label: "Accent"
             checkable: true
             checked: root.tintKey === "primary"
             Controls.ButtonGroup.group: tintGroup
             onClicked: root.tintKey = "primary"
           }
 
-          Gallery.GalleryButton {
-            text: "Destructive"
+          Ui.Button {
+            label: "Destructive"
             checkable: true
             checked: root.tintKey === "destructive"
             Controls.ButtonGroup.group: tintGroup

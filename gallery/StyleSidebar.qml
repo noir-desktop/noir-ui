@@ -39,7 +39,8 @@ Rectangle {
         Repeater {
           model: modelData.pages
 
-          GalleryButton {
+          Ui.Button {
+            variant: (sidebar.currentIndex === pageIndex) ? "selected" : "ghost"
             id: entry
 
             required property string modelData
@@ -48,10 +49,8 @@ Rectangle {
 
             Layout.fillWidth: true
             objectName: "gallery-nav-" + modelData
-            navigation: true
-            text: page.label
+            label: page.label
             iconName: page.icon
-            selected: sidebar.currentIndex === pageIndex
             onClicked: sidebar.select(pageIndex)
           }
         }

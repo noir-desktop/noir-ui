@@ -139,7 +139,7 @@ TestCase {
 
     function test_panel_pill_hover() {
         var pill = createTemporaryObject(pillComp, win)
-        var hover = findChild(pill, "pillHover")
+        var hover = findChild(pill, "buttonHover")
         verify(hover !== null)
         compare(hover.easingType, Easing.OutCubic)
         compare(hover.duration, 120)

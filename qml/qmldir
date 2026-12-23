@@ -9,6 +9,9 @@ Avatar 1.0 Avatar.qml
 Toggle 1.0 Toggle.qml
 Slider 1.0 Slider.qml
 TextField 1.0 TextField.qml
+Button 1.0 Button.qml
+IconButton 1.0 IconButton.qml
+Chip 1.0 Chip.qml
 StateRow 1.0 StateRow.qml
 PanelStateCard 1.0 PanelStateCard.qml
 PanelPill 1.0 PanelPill.qml
