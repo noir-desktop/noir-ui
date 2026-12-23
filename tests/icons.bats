@@ -6,8 +6,8 @@ load test_helper
 
 ICONS="$PROJECT_ROOT/icons"
 
-@test "icons: the set holds 96 SVGs and one LICENSE" {
-    [ "$(ls "$ICONS"/*.svg | wc -l)" -eq 96 ]
+@test "icons: the set holds 100 SVGs and one LICENSE" {
+    [ "$(ls "$ICONS"/*.svg | wc -l)" -eq 100 ]
     [ -f "$ICONS/LICENSE" ]
 }
 
