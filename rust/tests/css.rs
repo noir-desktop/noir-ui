@@ -131,3 +131,44 @@ fn primitives_light_comes_from_the_light_tokens() {
     assert!(css.contains("#865700"), "light accent renders");
     assert!(!css.contains("#F5A623"), "no dark accent leaks into light");
 }
+
+/// Body of the first rule whose selector list contains `selector`.
+fn rule_body<'a>(css: &'a str, selector: &str) -> &'a str {
+    let start = css.find(selector).unwrap_or_else(|| panic!("missing {selector}"));
+    let open = start + css[start..].find('{').expect("rule opens");
+    let close = open + css[open..].find('}').expect("rule closes");
+    &css[open + 1..close]
+}
+
+#[test]
+fn entry_pill_matches_the_paper_lock_input() {
+    let css = noir_ui::css::primitives(Variant::Dark);
+    let pill = rule_body(&css, ".noir-entry-pill {");
+    assert!(pill.contains("border: 1px solid #222226"), "rest border is surface-border");
+    assert!(pill.contains("border-radius: 9999px"), "pill radius");
+    assert!(pill.contains("background-color: #18181B"), "elevated fill");
+    assert!(pill.contains("min-height: 42px"), "44px outer with the border");
+    assert!(pill.contains("padding: 0 13px"), "14px inset with the border");
+    assert!(rule_body(&css, ".noir-entry-pill:focus-within").contains("border-color: #F5A623"));
+    assert!(rule_body(&css, ".noir-entry-pill.error").contains("border-color: #FFB7B0"));
+}
+
+#[test]
+fn entry_pill_text_is_borderless_and_14px() {
+    let css = noir_ui::css::primitives(Variant::Dark);
+    let text = rule_body(&css, ".noir-entry-pill entry {");
+    for needle in ["border: none", "outline: none", "background: none", "font-size: 14px", "color: #F4F4F5"] {
+        assert!(text.contains(needle), "missing {needle}");
+    }
+}
+
+#[test]
+fn send_button_is_a_28px_circle_with_filled_and_idle_states() {
+    let css = noir_ui::css::primitives(Variant::Dark);
+    let send = rule_body(&css, ".noir-send {");
+    assert!(send.contains("min-width: 28px") && send.contains("min-height: 28px"));
+    assert!(send.contains("background-color: #F5A623") && send.contains("color: #0B0B0C"));
+    let idle = rule_body(&css, ".noir-send:disabled");
+    assert!(idle.contains("background-color: #222226") && idle.contains("color: #6B6B74"));
+    assert!(idle.contains("opacity: 1"), "idle state is drawn, not dimmed");
+}

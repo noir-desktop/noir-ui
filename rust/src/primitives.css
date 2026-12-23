@@ -86,3 +86,63 @@
     background-color: {{accent_primary}};
     color: {{accent_onPrimary}};
 }
+
+/* Pill input (Paper "Lock / password"): a 44 px pill that hosts a leading
+ * icon, a borderless entry and a `.noir-send` button. The ring is the
+ * 1 px border: rest, focus (accent) and error. */
+.noir-entry-pill {
+    min-height: 42px;
+    padding: 0 13px;
+    border: 1px solid {{surface_border}};
+    border-radius: {{radius_pill}};
+    background-color: {{surface_elevated}};
+    color: {{text_muted}};
+}
+
+.noir-entry-pill:focus-within {
+    border-color: {{accent_primary}};
+}
+
+.noir-entry-pill.error {
+    border-color: {{accent_error}};
+}
+
+.noir-entry-pill entry {
+    min-height: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: none;
+    color: {{text_primary}};
+    caret-color: {{accent_primary}};
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+}
+
+.noir-entry-pill entry text placeholder {
+    color: {{text_muted}};
+    opacity: 1;
+}
+
+/* Round submit action: filled with the accent when it can fire, a quiet
+ * border-colored disc when it cannot. */
+.noir-send {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: {{radius_pill}};
+    background-color: {{accent_primary}};
+    color: {{accent_onPrimary}};
+}
+
+.noir-send:hover {
+    background-color: mix({{accent_primary}}, {{text_primary}}, 0.12);
+}
+
+.noir-send:disabled {
+    background-color: {{surface_border}};
+    color: {{text_faint}};
+    opacity: 1;
+}
