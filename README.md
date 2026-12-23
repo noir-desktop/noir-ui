@@ -2,7 +2,7 @@
 
 Shared visual library for all Noir apps, in QML and Rust.
 
-Status: `0.8.0`, before 1.0. Today it ships the design tokens (palette, syntax roles, motion, shape), the 100 Lucide icons, the shared QML core and the stylesheet renderer the Noir apps use. Anything can still change between releases.
+It ships the design tokens (palette, syntax roles, motion, shape), the 100 Lucide icons, the shared QML core and the stylesheet renderer the Noir apps use. Anything can still change between releases.
 
 ## Why
 
