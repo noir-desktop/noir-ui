@@ -86,6 +86,9 @@ TestCase {
     function test_error_uses_destructive() {
         var win = makeStage()
         compare(String(win.errorField.background.border.color).toLowerCase(), String(Theme.destructive).toLowerCase())
+        win.errorField.forceActiveFocus()
+        tryVerify(function() { return win.errorField.activeFocus }, 2000)
+        compare(String(win.errorField.background.border.color).toLowerCase(), String(Theme.destructive).toLowerCase())
         win.destroy()
     }
 

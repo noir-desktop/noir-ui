@@ -42,7 +42,7 @@ Controls.TextField {
       return 1;
     }
     border.color: {
-      if (root.error && !root.activeFocus) {
+      if (root.error) {
         return Theme.destructive;
       }
       if (root.activeFocus) {
