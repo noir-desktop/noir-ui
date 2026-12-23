@@ -20,10 +20,27 @@ TestCase {
             property alias card: card
             property alias row: row
             property alias seg: seg
+            property alias grid: grid
             Card {
                 id: card
                 width: 560
                 title: "Bar"
+
+                Grid {
+                    id: grid
+                    width: parent.width
+                    columns: 3
+                    columnSpacing: 8
+                    rowSpacing: 8
+                    Repeater {
+                        model: 6
+                        Rectangle {
+                            width: (grid.width - 16) / 3
+                            height: 40
+                            color: "#444"
+                        }
+                    }
+                }
 
                 Row {
                     id: row
@@ -68,5 +85,12 @@ TestCase {
         wait(500)
         verify(win.seg.visible, "segmented visible")
         verify(win.seg.width > 50, "segmented has size, got " + win.seg.width)
+    }
+
+    function test_nested_grid_fills_card() {
+        var win = makeStage()
+        wait(500)
+        verify(win.grid.width > 400, "grid fills card, got " + win.grid.width)
+        verify(win.grid.height > 60, "grid has two rows of tiles, got " + win.grid.height)
     }
 }

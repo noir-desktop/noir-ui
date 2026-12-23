@@ -69,7 +69,9 @@ Item {
         }
       }
 
-      ColumnLayout {
+      // A Column, not a ColumnLayout: pages size children with
+      // width: parent.width (Grid, Flow, plain Items), which layouts ignore.
+      Column {
         id: body
 
         Layout.fillWidth: true
