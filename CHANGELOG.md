@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0](https://github.com/noir-desktop/noir-ui/compare/v0.11.0...v0.12.0) (2026-12-23)
+
+
+### Features
+
+* **rust:** add noir-entry-pill and noir-send primitives for the lock input ([1bb3419](https://github.com/noir-desktop/noir-ui/commit/1bb3419eb76ce18d1cf60f8882aa2dd6d95bb98e))
+
 ## [0.11.0](https://github.com/noir-desktop/noir-ui/compare/v0.10.0...v0.11.0) (2026-12-23)
 
 
