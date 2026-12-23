@@ -43,7 +43,7 @@ TestCase {
 
     Component {
         id: pillComp
-        PanelPill {
+        Button {
             label: "Action"
         }
     }

@@ -71,14 +71,6 @@ TestCase {
         }
     }
 
-    Component {
-        id: pillFactory
-        PanelPill {
-            label: "Shut down"
-            accentBorder: true
-        }
-    }
-
     function makeStage() {
         var win = stageFactory.createObject(null, {})
         verify(win !== null)
@@ -143,13 +135,6 @@ TestCase {
         wait(500)
         compare(String(win.chip.background.color).toLowerCase(), String(Theme.border).toLowerCase())
         win.destroy()
-    }
-
-    function test_panel_pill_maps_accent_and_warns() {
-        ignoreWarning(/PanelPill is deprecated/)
-        var pill = createTemporaryObject(pillFactory, this, {})
-        verify(pill !== null)
-        compare(pill.variant, "selected")
     }
 
     function test_component_clean() {

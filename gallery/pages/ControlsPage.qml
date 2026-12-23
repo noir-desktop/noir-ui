@@ -4,13 +4,13 @@ import QtQuick.Layouts
 import "../ui" as Ui
 import ".." as Gallery
 
-// Controls: Avatar, TextField, Toggle, Slider and PanelPill with every state visible.
+// Controls with every state visible.
 
 Rectangle {
   color: Ui.Theme.background
 
   function scrollTo(name) {
-    var map = { "Avatar": avatarSection, "TextField": textFieldSection, "Button": buttonSection, "IconButton": iconButtonSection, "Chip": chipSection, "Select": selectSection, "SegmentedControl": segmentedSection, "Row": rowSection, "Card": cardSection, "Toggle": toggleSection, "Slider": sliderSection, "PanelPill": pillSection };
+    var map = { "Avatar": avatarSection, "TextField": textFieldSection, "Button": buttonSection, "IconButton": iconButtonSection, "Chip": chipSection, "Select": selectSection, "SegmentedControl": segmentedSection, "Row": rowSection, "Card": cardSection, "Toggle": toggleSection, "Slider": sliderSection };
     var item = map[name];
     if (item) {
       view.contentItem.contentY = Math.min(item.y, Math.max(0, view.contentHeight - view.availableHeight));
@@ -37,7 +37,7 @@ Rectangle {
         crumb: "Controls"
         title: "Controls"
         description: "Switches, sliders and actions, with every state visible."
-        sections: ["Avatar", "TextField", "Button", "IconButton", "Chip", "Select", "SegmentedControl", "Row", "Card", "Toggle", "Slider", "PanelPill"]
+        sections: ["Avatar", "TextField", "Button", "IconButton", "Chip", "Select", "SegmentedControl", "Row", "Card", "Toggle", "Slider"]
         onSectionClicked: section => scrollTo(section)
       }
 
@@ -779,96 +779,6 @@ Rectangle {
         }
       }
 
-      ColumnLayout {
-        id: pillSection
-
-        Layout.fillWidth: true
-        spacing: 8
-
-        Text {
-          text: "PanelPill"
-          color: Ui.Theme.foreground
-          font.family: "Inter"
-          font.pixelSize: 22
-          font.weight: Font.DemiBold
-        }
-
-        Text {
-          text: "Use a compact action inside a panel."
-          color: Ui.Theme.mutedForeground
-          font.family: "Inter"
-          font.pixelSize: 14
-          Layout.fillWidth: true
-        }
-
-        GridLayout {
-          Layout.fillWidth: true
-          Layout.topMargin: 8
-          columns: 3
-          columnSpacing: 12
-          rowSpacing: 8
-
-          Repeater {
-            model: [{ label: "Default", accent: false, enabled: true, focus: false }, { label: "Hover", accent: false, enabled: true, focus: false }, { label: "Accent", accent: true, enabled: true, focus: false }, { label: "Disabled", accent: false, enabled: false, focus: false }, { label: "Focus", accent: false, enabled: true, focus: true }]
-
-            ColumnLayout {
-              Layout.fillWidth: true
-              spacing: 4
-
-              Rectangle {
-                Layout.fillWidth: true
-                Layout.preferredHeight: 74
-                radius: 8
-                color: Ui.Theme.elevated
-                border.width: 1
-                border.color: Ui.Theme.border
-
-                Ui.PanelPill {
-                  id: pill
-
-                  anchors.centerIn: parent
-                  iconName: "power"
-                  label: "Shut down"
-                  accentBorder: modelData.accent
-                  enabled: modelData.enabled
-                  opacity: enabled ? 1 : 0.45
-
-                  Binding {
-                    target: pill.background
-                    property: "color"
-                    value: Qt.tint(Ui.Theme.elevated, Qt.alpha(Ui.Theme.foreground, 0.1))
-                    when: modelData.label === "Hover"
-                  }
-
-                  Rectangle {
-                    anchors.centerIn: parent
-                    width: parent.width + 4
-                    height: parent.height + 4
-                    visible: modelData.focus
-                    radius: height / 2
-                    color: "transparent"
-                    border.width: 2
-                    border.color: Ui.Theme.primary
-                  }
-                }
-              }
-
-              Text {
-                text: modelData.label
-                color: Ui.Theme.mutedForeground
-                font.family: "Inter"
-                font.pixelSize: 12
-              }
-            }
-          }
-        }
-
-        Gallery.CodeSnippet {
-          Layout.fillWidth: true
-          Layout.topMargin: 8
-          code: "Ui.PanelPill { iconName: \"power\"; label: \"Shut down\" }"
-        }
-      }
     }
   }
 }

@@ -74,13 +74,12 @@ ColumnLayout {
     }
   }
 
-  PanelPill {
+  Button {
     objectName: "actionPill"
     visible: card.actionLabel !== ""
     enabled: card.actionEnabled
-    opacity: card.actionEnabled ? 1 : 0.5
     label: card.actionLabel
-    accentBorder: card.accentBorder
+    variant: card.accentBorder ? "selected" : "default"
     onClicked: card.actionTriggered()
   }
 }

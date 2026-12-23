@@ -1,6 +1,6 @@
 # Component catalog
 
-Shared QML in `qml/`: two singletons and fifteen controls. Every control reads
+Shared QML in `qml/`: two singletons and fourteen controls. Every control reads
 its colors from `Theme` and its timing from `Motion`; no file holds a hex
 literal. An app uses them through one directory symlink:
 
@@ -32,7 +32,7 @@ applies to `faintForeground` and `mutedForeground`.
 `configure({ reduce, speed, surfaces })` matches the shell `Config.motion`
 shape; the default is no reduction at speed 1.
 
-`Tokens` also exposes the ten shape integers from `tokens/shape.json`: `radiusFrame` (26), `radiusCard` (16), `radiusPill` (9999), `frameBorder` (8), `frameBorderMax` (24), `frameRadiusMax` (40), `rowHeight` (48), `rowRadius` (12), `cardPadding` (16) and `cardSpacing` (8). `Button`, `IconButton`, `Slider` track and `StateRow` action button use `Tokens.radiusPill`; `Row` uses `Tokens.rowHeight` and `Tokens.rowRadius`; `Card` uses `Tokens.radiusCard`, `Tokens.cardPadding` and `Tokens.cardSpacing`; `StateRow` row, `PanelStateCard` and `PanelSection` keep `12`; `Toggle` and `Slider` thumb/focus ring keep their fixed circle radii.
+`Tokens` also exposes the ten shape integers from `tokens/shape.json`: `radiusFrame` (26), `radiusCard` (16), `radiusPill` (9999), `frameBorder` (8), `frameBorderMax` (24), `frameRadiusMax` (40), `rowHeight` (48), `rowRadius` (12), `cardPadding` (16) and `cardSpacing` (8). `Button` and `IconButton`, `Slider` track and `StateRow` action button use `Tokens.radiusPill`; `Row` uses `Tokens.rowHeight` and `Tokens.rowRadius`; `Card` uses `Tokens.radiusCard`, `Tokens.cardPadding` and `Tokens.cardSpacing`; `StateRow` row, `PanelStateCard` and `PanelSection` keep `12`; `Toggle` and `Slider` thumb/focus ring keep their fixed circle radii.
 
 ## Theme
 
@@ -244,12 +244,6 @@ Uses `Tokens.cardPadding`, `Tokens.cardSpacing` and `Tokens.radiusCard`.
 ```qml
 Ui.Card { title: "Appearance"; Ui.Row { label: "Theme" } }
 ```
-
-## PanelPill
-
-Deprecated: use `Button` instead. Thin wrapper mapping `accentBorder`
-onto the selected variant; logs one `PanelPill is deprecated` warning per
-instance. Removed with its last consumer.
 
 ## PanelSection
 

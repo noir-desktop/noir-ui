@@ -16,7 +16,7 @@ TestCase {
 
     Component {
         id: pillComp
-        PanelPill {
+        Button {
             width: 120
             height: 32
             label: "Action"
