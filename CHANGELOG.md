@@ -4,6 +4,23 @@ All notable changes to this project are documented in this file.
 
 This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.0](https://github.com/noir-desktop/noir-ui/compare/v0.10.0...v0.11.0) (2026-12-23)
+
+
+### Features
+
+* **gtk:** render frame primitives stylesheet from tokens ([6992bb8](https://github.com/noir-desktop/noir-ui/commit/6992bb8b04bb22289e6fcdc610e9e6e68d273a41))
+* **qml:** add Button, IconButton and Chip, PanelPill becomes a wrapper ([9880b7d](https://github.com/noir-desktop/noir-ui/commit/9880b7dc7573242ae8a6c037c36b2a563bbce204))
+* **qml:** add Select, SegmentedControl, Row and Card plus shape tokens ([584f410](https://github.com/noir-desktop/noir-ui/commit/584f410c4d755cc42a46cffe8b5423dee001ab65))
+* **qml:** add TextField with focus ring and Theme outline/primaryForeground ([70b942b](https://github.com/noir-desktop/noir-ui/commit/70b942bd7e0feaa0f5286f103368434b072901a8))
+
+
+### Bug Fixes
+
+* **qml:** Card body is a Column so width: parent.width children fill the card ([362514a](https://github.com/noir-desktop/noir-ui/commit/362514ae6dac2325325605fc910b2532dc188262))
+* **qml:** error border wins over focus in TextField ([6a594df](https://github.com/noir-desktop/noir-ui/commit/6a594df15746ac09b1b03d74168fab9e744d5570))
+* **qml:** Row and Card claim Layout.fillWidth ([4f4c03f](https://github.com/noir-desktop/noir-ui/commit/4f4c03f2126729377ac147199efd528cbed38738))
+
 ## [0.10.0](https://github.com/noir-desktop/noir-ui/compare/v0.9.0...v0.10.0) (2026-12-23)
 
 
