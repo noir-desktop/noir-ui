@@ -10,7 +10,7 @@ Rectangle {
   color: Ui.Theme.background
 
   function scrollTo(name) {
-    var map = { "Avatar": avatarSection, "TextField": textFieldSection, "Button": buttonSection, "IconButton": iconButtonSection, "Chip": chipSection, "Toggle": toggleSection, "Slider": sliderSection, "PanelPill": pillSection };
+    var map = { "Avatar": avatarSection, "TextField": textFieldSection, "Button": buttonSection, "IconButton": iconButtonSection, "Chip": chipSection, "Select": selectSection, "SegmentedControl": segmentedSection, "Row": rowSection, "Card": cardSection, "Toggle": toggleSection, "Slider": sliderSection, "PanelPill": pillSection };
     var item = map[name];
     if (item) {
       view.contentItem.contentY = Math.min(item.y, Math.max(0, view.contentHeight - view.availableHeight));
@@ -37,7 +37,7 @@ Rectangle {
         crumb: "Controls"
         title: "Controls"
         description: "Switches, sliders and actions, with every state visible."
-        sections: ["Avatar", "TextField", "Button", "IconButton", "Chip", "Toggle", "Slider", "PanelPill"]
+        sections: ["Avatar", "TextField", "Button", "IconButton", "Chip", "Select", "SegmentedControl", "Row", "Card", "Toggle", "Slider", "PanelPill"]
         onSectionClicked: section => scrollTo(section)
       }
 
@@ -413,6 +413,208 @@ Rectangle {
           Layout.fillWidth: true
           Layout.topMargin: 8
           code: "Ui.Chip { label: \"Filter\"; checked: true }"
+        }
+      }
+
+      ColumnLayout {
+        id: selectSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "Select"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "One value from an inline list that pushes content down."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        Rectangle {
+          Layout.fillWidth: true
+          Layout.preferredHeight: 74
+          Layout.topMargin: 8
+          radius: 8
+          color: Ui.Theme.elevated
+          border.width: 1
+          border.color: Ui.Theme.border
+
+          Ui.Select {
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 16
+            anchors.rightMargin: 16
+            model: ["Noir", "Paper"]
+            currentIndex: 0
+            accessibleName: "Theme"
+          }
+        }
+
+        Rectangle {
+          Layout.fillWidth: true
+          Layout.preferredHeight: 210
+          radius: 8
+          color: Ui.Theme.elevated
+          border.width: 1
+          border.color: Ui.Theme.border
+
+          Ui.Select {
+            anchors.top: parent.top
+            anchors.topMargin: 16
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 16
+            anchors.rightMargin: 16
+            open: true
+            model: [{ name: "Noir" }, { name: "Paper", badge: "user" }]
+            currentIndex: 0
+            accessibleName: "Theme"
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.Select { model: [\"a\", \"b\"]; onActivated: index => pick(index) }"
+        }
+      }
+
+      ColumnLayout {
+        id: segmentedSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "SegmentedControl"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "Exactly one value stays active; arrows move the focus."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        Rectangle {
+          Layout.fillWidth: true
+          Layout.preferredHeight: 74
+          Layout.topMargin: 8
+          radius: 8
+          color: Ui.Theme.elevated
+          border.width: 1
+          border.color: Ui.Theme.border
+
+          Ui.SegmentedControl {
+            anchors.centerIn: parent
+            model: [{ value: "a", label: "Day" }, { value: "b", label: "Week" }, { value: "c", label: "Month" }]
+            currentValue: "b"
+            accessibleName: "Range"
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.SegmentedControl { model: [{ value: \"a\", label: \"Day\" }]; onPicked: value => set(value) }"
+        }
+      }
+
+      ColumnLayout {
+        id: rowSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "Row"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "A 48 px elevated line with a control on the right."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        Ui.Row {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          iconName: "moon"
+          label: "Reduce motion"
+          description: "Calms transitions across the shell"
+          Ui.Toggle {
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.Row { label: \"Wi-Fi\"; description: \"Connected\"; Ui.Toggle {} }"
+        }
+      }
+
+      ColumnLayout {
+        id: cardSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "Card"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "A raised surface grouping rows under a title."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        Ui.Card {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          title: "Appearance"
+
+          Ui.Row {
+            label: "Theme"
+            description: "Noir or Paper"
+          }
+
+          Ui.Row {
+            label: "Accent"
+            description: "Amber by default"
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.Card { title: \"Appearance\"; Ui.Row { label: \"Theme\" } }"
         }
       }
 

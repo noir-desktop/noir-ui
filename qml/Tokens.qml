@@ -30,4 +30,8 @@ QtObject {
   readonly property int frameBorder: 8
   readonly property int frameBorderMax: 24
   readonly property int frameRadiusMax: 40
+  readonly property int rowHeight: 48
+  readonly property int rowRadius: 12
+  readonly property int cardPadding: 16
+  readonly property int cardSpacing: 8
 }

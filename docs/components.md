@@ -1,6 +1,6 @@
 # Component catalog
 
-Shared QML in `qml/`: two singletons and eleven controls. Every control reads
+Shared QML in `qml/`: two singletons and fifteen controls. Every control reads
 its colors from `Theme` and its timing from `Motion`; no file holds a hex
 literal. An app uses them through one directory symlink:
 
@@ -32,7 +32,7 @@ applies to `faintForeground` and `mutedForeground`.
 `configure({ reduce, speed, surfaces })` matches the shell `Config.motion`
 shape; the default is no reduction at speed 1.
 
-`Tokens` also exposes the six shape integers from `tokens/shape.json`: `radiusFrame` (26), `radiusCard` (16), `radiusPill` (9999), `frameBorder` (8), `frameBorderMax` (24) and `frameRadiusMax` (40). `PanelPill`, `Slider` track and `StateRow` action button use `Tokens.radiusPill`; `StateRow` row, `PanelStateCard` and `PanelSection` keep `12`; `Toggle` and `Slider` thumb/focus ring keep their fixed circle radii.
+`Tokens` also exposes the ten shape integers from `tokens/shape.json`: `radiusFrame` (26), `radiusCard` (16), `radiusPill` (9999), `frameBorder` (8), `frameBorderMax` (24), `frameRadiusMax` (40), `rowHeight` (48), `rowRadius` (12), `cardPadding` (16) and `cardSpacing` (8). `Button`, `IconButton`, `Slider` track and `StateRow` action button use `Tokens.radiusPill`; `Row` uses `Tokens.rowHeight` and `Tokens.rowRadius`; `Card` uses `Tokens.radiusCard`, `Tokens.cardPadding` and `Tokens.cardSpacing`; `StateRow` row, `PanelStateCard` and `PanelSection` keep `12`; `Toggle` and `Slider` thumb/focus ring keep their fixed circle radii.
 
 ## Theme
 
@@ -197,6 +197,52 @@ its alias; checked applies the selected variant. Reads `Theme` and
 
 ```qml
 Ui.Chip { label: "Filter"; checked: true }
+```
+
+## Select
+
+Inline select (closed pill 28 px; the open list pushes content down, never
+a `Popup`). `model` holds strings or objects; `textRole` (default `""`) and
+`valueRole` (default `""`) pick the label and the value. `currentIndex`,
+`currentValue`, `accessibleName`, `open` and `highlight`; signal
+`activated(int index)`. Objects may carry a `badge` shown at the right.
+Escape closes without change. Reads `Theme` and `Motion`.
+
+```qml
+Ui.Select { model: ["a", "b"]; onActivated: index => pick(index) }
+```
+
+## SegmentedControl
+
+Row of option pills with exactly one value active. `model` holds
+`{value, label}` objects; `currentValue`, `accessibleName`, `enabled`;
+signals `activated(int index)` and `picked(string value)`. Roving focus:
+Left and Right move the focus, Enter and Space choose. Reads `Theme` and
+`Motion`.
+
+```qml
+Ui.SegmentedControl { model: [{ value: "a", label: "Day" }]; onPicked: value => set(value) }
+```
+
+## Row
+
+Elevated settings line, at least 48 px high with a 12 px radius. `iconName`,
+`label`, `description`, `descriptionMono`, `errorText` and the default
+`control` slot on the right. Title 14/19, description 12/17 in
+`Theme.mutedForeground`. Uses `Tokens.rowHeight` and `Tokens.rowRadius`.
+
+```qml
+Ui.Row { label: "Wi-Fi"; description: "Connected"; Ui.Toggle {} }
+```
+
+## Card
+
+Raised surface grouping rows under a title. `title`, `headerAction` slot
+and the default slot for rows; 16 px padding, 8 px spacing, 16 px radius.
+Uses `Tokens.cardPadding`, `Tokens.cardSpacing` and `Tokens.radiusCard`.
+
+```qml
+Ui.Card { title: "Appearance"; Ui.Row { label: "Theme" } }
 ```
 
 ## PanelPill

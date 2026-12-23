@@ -91,10 +91,14 @@ pub mod motion {
 }
 
 pub mod shape {
+    pub const CARD_PADDING: u32 = 16;
+    pub const CARD_SPACING: u32 = 8;
     pub const FRAME_BORDER: u32 = 8;
     pub const FRAME_BORDER_MAX: u32 = 24;
     pub const FRAME_RADIUS_MAX: u32 = 40;
     pub const RADIUS_CARD: u32 = 16;
     pub const RADIUS_FRAME: u32 = 26;
     pub const RADIUS_PILL: u32 = 9999;
+    pub const ROW_HEIGHT: u32 = 48;
+    pub const ROW_RADIUS: u32 = 12;
 }

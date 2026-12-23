@@ -12,6 +12,10 @@ TextField 1.0 TextField.qml
 Button 1.0 Button.qml
 IconButton 1.0 IconButton.qml
 Chip 1.0 Chip.qml
+Select 1.0 Select.qml
+SegmentedControl 1.0 SegmentedControl.qml
+Row 1.0 Row.qml
+Card 1.0 Card.qml
 StateRow 1.0 StateRow.qml
 PanelStateCard 1.0 PanelStateCard.qml
 PanelPill 1.0 PanelPill.qml

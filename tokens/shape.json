@@ -4,5 +4,9 @@
   "radiusPill": 9999,
   "frameBorder": 8,
   "frameBorderMax": 24,
-  "frameRadiusMax": 40
+  "frameRadiusMax": 40,
+  "rowHeight": 48,
+  "rowRadius": 12,
+  "cardPadding": 16,
+  "cardSpacing": 8
 }
