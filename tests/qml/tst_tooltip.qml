@@ -15,6 +15,22 @@ TestCase {
             height: 240
             property alias host: host
             property alias tip: tip
+            property alias action: action
+            property alias actionTip: actionTip
+            property int clicks: 0
+            IconButton {
+                id: action
+                x: 200
+                y: 100
+                iconName: "x"
+                accessibleName: "Close"
+                onClicked: clicks++
+                Tooltip {
+                    id: actionTip
+                    text: "Close"
+                    delay: 30
+                }
+            }
             Rectangle {
                 id: host
                 x: 120
@@ -119,6 +135,28 @@ TestCase {
     function test_text_is_exposed_to_assistive_tech() {
         var win = makeStage()
         compare(win.tip.Accessible.name, "Wi-Fi")
+        win.destroy()
+    }
+
+    // The label must never take a click away from the control it names.
+    function test_clicks_reach_the_control_with_a_tooltip() {
+        var win = makeStage()
+        mouseClick(win, win.action.x + 14, win.action.y + 14)
+        compare(win.clicks, 1)
+        mouseMove(win, win.action.x + 16, win.action.y + 16)
+        tryVerify(function() { return win.actionTip.shown }, 2000)
+        mouseClick(win, win.action.x + 16, win.action.y + 16)
+        compare(win.clicks, 2)
+        win.destroy()
+    }
+
+    function test_pressing_the_control_hides_the_label() {
+        var win = makeStage()
+        mouseMove(win, win.action.x + 14, win.action.y + 14)
+        tryVerify(function() { return win.actionTip.shown }, 2000)
+        mousePress(win, win.action.x + 14, win.action.y + 14)
+        tryVerify(function() { return !win.actionTip.shown }, 2000)
+        mouseRelease(win, win.action.x + 14, win.action.y + 14)
         win.destroy()
     }
 }

@@ -53,11 +53,12 @@ Item {
   }
 
   // A press means the user is acting on the control, not reading its name.
-  TapHandler {
-    onPressedChanged: {
-      if (pressed) {
-        root.hide();
-      }
+  // Read the control's own `pressed` (buttons have it): a pointer handler
+  // here would take part in the press and could swallow the click.
+  readonly property bool pressing: root.parent && root.parent.pressed === true
+  onPressingChanged: {
+    if (root.pressing) {
+      root.hide();
     }
   }
 
