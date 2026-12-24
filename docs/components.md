@@ -191,6 +191,8 @@ Ui.IconButton { iconName: "x"; accessibleName: "Clear" }
 
 ## Tooltip
 
+`IconButton` already carries one: it shows `accessibleName` (or `tooltipText`) on hover; set `tooltipPlacement` or `tooltipEnabled: false` to change it.
+
 Dark label for controls that have no text of their own. Declare it inside
 the control: it fills that control, waits `delay` ms (400) after the pointer
 arrives, then grows out of the control's edge with a small overshoot and
@@ -198,6 +200,14 @@ fades out fast. A press, leaving the control, `active: false` or an empty
 `text` hide it, and `Motion` speed 0 makes it instant. `placement` is
 `bottom` (default), `top`, `left` or `right`; `show()` and `hide()` drive it
 by hand. The label is `Theme.background` with a `Theme.border` hairline.
+
+`rows` (`[{ label, value }]`) replaces `text` with label/value lines, for
+items that report several values. With `manual: true` one tooltip serves
+many items: call `requestShow(item, key)` on hover, `scheduleHide(item)` on
+leave, `showNow(item, key)` for keyboard focus and `hideNow()` on click; while open it slides to the next item
+instead of reopening. `currentKey` holds the key of the item shown,
+`hideDelay` (220) the grace before it closes, and the card stays inside the
+window (4 px margin).
 
 ```qml
 Ui.IconButton {

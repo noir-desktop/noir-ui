@@ -18,7 +18,8 @@ TestCase {
             property alias action: action
             property alias under: under
             property alias underTip: underTip
-            property alias actionTip: actionTip
+            property alias actionTip: action.tooltipItem
+            property alias rowsTip: rowsTip
             property int clicks: 0
             IconButton {
                 id: action
@@ -27,11 +28,7 @@ TestCase {
                 iconName: "x"
                 accessibleName: "Close"
                 onClicked: clicks++
-                Tooltip {
-                    id: actionTip
-                    text: "Close"
-                    delay: 30
-                }
+                tooltipDelay: 30
             }
             // The label is declared first, so the hover-enabled button after
             // it sits above it: the label must still see the pointer.
@@ -50,6 +47,12 @@ TestCase {
                     anchors.fill: parent
                     iconName: "x"
                 }
+            }
+            Tooltip {
+                id: rowsTip
+                manual: true
+                delay: 30
+                rows: [{ label: "CPU", value: "12%" }]
             }
             Rectangle {
                 id: host
@@ -105,6 +108,77 @@ TestCase {
     }
 
     // ---- component ----
+
+    function test_can_show_accepts_rows_without_text() {
+        verify(TooltipLogic.canShow(true, true, "", [{ label: "CPU", value: "12%" }]));
+        verify(!TooltipLogic.canShow(true, true, "", []));
+        verify(!TooltipLogic.canShow(true, true, "  ", null));
+    }
+
+    function test_position_honors_the_host_offset() {
+        const at = TooltipLogic.position("bottom", { x: 100, y: 10, width: 40, height: 20 },
+            { width: 60, height: 24 }, 8);
+        compare(at.x, 90);
+        compare(at.y, 38);
+        const side = TooltipLogic.position("right", { x: 5, y: 5, width: 20, height: 20 },
+            { width: 50, height: 10 }, 4);
+        compare(side.x, 29);
+        compare(side.y, 10);
+    }
+
+    function test_clean_rows_keeps_only_text_pairs() {
+        const out = TooltipLogic.cleanRows([{ label: "A", value: "1" }, { label: 2 }, null, "x", { label: "B", value: 3 }]);
+        compare(out.length, 2);
+        compare(out[0].label, "A");
+        compare(out[1].value, "3");
+        compare(TooltipLogic.cleanRows(undefined).length, 0);
+    }
+
+    function test_retarget_keeps_the_tooltip_open_on_the_new_item() {
+        const w = makeStage();
+        w.rowsTip.requestShow(w.under, "k");
+        tryVerify(() => w.rowsTip.shown, 1000);
+        compare(w.rowsTip.target, w.under);
+        compare(w.rowsTip.currentKey, "k");
+        w.rowsTip.requestShow(w.action, "j");
+        compare(w.rowsTip.target, w.action);
+        compare(w.rowsTip.currentKey, "j");
+        verify(w.rowsTip.shown);
+        w.rowsTip.hideNow();
+        tryVerify(() => !w.rowsTip.shown, 1000);
+        compare(w.rowsTip.currentKey, "");
+        w.destroy();
+    }
+
+    function test_show_now_skips_the_delay() {
+        const w = makeStage();
+        w.rowsTip.delay = 5000;
+        w.rowsTip.showNow(w.under, "focus");
+        verify(w.rowsTip.shown);
+        compare(w.rowsTip.currentKey, "focus");
+        w.destroy();
+    }
+
+    function test_schedule_hide_only_for_the_current_target() {
+        const w = makeStage();
+        w.rowsTip.requestShow(w.under, "k");
+        tryVerify(() => w.rowsTip.shown, 1000);
+        w.rowsTip.scheduleHide(w.action);
+        wait(w.rowsTip.hideDelay + 80);
+        verify(w.rowsTip.shown);
+        w.rowsTip.scheduleHide(w.under);
+        tryVerify(() => !w.rowsTip.shown, 1500);
+        w.destroy();
+    }
+
+    function test_inactive_manual_tooltip_does_not_open() {
+        const w = makeStage();
+        w.rowsTip.active = false;
+        w.rowsTip.requestShow(w.under, "k");
+        wait(150);
+        verify(!w.rowsTip.shown);
+        w.destroy();
+    }
 
     function test_hover_shows_after_the_delay_and_leaving_hides() {
         var win = makeStage()
@@ -177,6 +251,16 @@ TestCase {
         mousePress(win, win.action.x + 14, win.action.y + 14)
         tryVerify(function() { return !win.actionTip.shown }, 2000)
         mouseRelease(win, win.action.x + 14, win.action.y + 14)
+        win.destroy()
+    }
+
+    function test_icon_button_names_itself_on_hover() {
+        const win = makeStage()
+        compare(win.actionTip.text, "Close")
+        mouseMove(win.action, 14, 14)
+        tryVerify(function() { return win.actionTip.shown }, 2000)
+        win.action.tooltipEnabled = false
+        tryVerify(function() { return !win.actionTip.shown }, 2000)
         win.destroy()
     }
 

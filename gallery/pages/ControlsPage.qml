@@ -828,11 +828,7 @@ Rectangle {
                   anchors.centerIn: parent
                   iconName: modelData.icon
                   accessibleName: modelData.label
-
-                  Ui.Tooltip {
-                    text: modelData.label
-                    placement: modelData.placement
-                  }
+                  tooltipPlacement: modelData.placement
                 }
               }
 
@@ -849,7 +845,7 @@ Rectangle {
         Gallery.CodeSnippet {
           Layout.fillWidth: true
           Layout.topMargin: 8
-          code: "Ui.IconButton { iconName: \"wifi\"; accessibleName: \"Wi-Fi\"\n  Ui.Tooltip { text: \"Wi-Fi\"; placement: \"bottom\" } }"
+          code: "Ui.IconButton { iconName: \"wifi\"; accessibleName: \"Wi-Fi\"; tooltipPlacement: \"bottom\" }\nUi.Tooltip { manual: true; rows: [{ label: \"CPU\", value: \"12%\" }] }"
         }
       }
 
