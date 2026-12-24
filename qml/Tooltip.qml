@@ -25,6 +25,9 @@ Item {
   Accessible.role: Accessible.ToolTip
   Accessible.name: root.text
 
+  // Above its siblings: a hover-enabled control declared after the label
+  // would otherwise take the hover from it. The label never takes clicks.
+  z: 1000
   anchors.fill: parent
 
   function show(): void {

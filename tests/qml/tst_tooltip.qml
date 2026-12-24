@@ -16,6 +16,8 @@ TestCase {
             property alias host: host
             property alias tip: tip
             property alias action: action
+            property alias under: under
+            property alias underTip: underTip
             property alias actionTip: actionTip
             property int clicks: 0
             IconButton {
@@ -29,6 +31,24 @@ TestCase {
                     id: actionTip
                     text: "Close"
                     delay: 30
+                }
+            }
+            // The label is declared first, so the hover-enabled button after
+            // it sits above it: the label must still see the pointer.
+            Item {
+                id: under
+                x: 20
+                y: 180
+                width: 40
+                height: 40
+                Tooltip {
+                    id: underTip
+                    text: "Under"
+                    delay: 30
+                }
+                Button {
+                    anchors.fill: parent
+                    iconName: "x"
                 }
             }
             Rectangle {
@@ -157,6 +177,13 @@ TestCase {
         mousePress(win, win.action.x + 14, win.action.y + 14)
         tryVerify(function() { return !win.actionTip.shown }, 2000)
         mouseRelease(win, win.action.x + 14, win.action.y + 14)
+        win.destroy()
+    }
+
+    function test_label_shows_even_when_a_control_sits_above_it() {
+        var win = makeStage()
+        mouseMove(win, win.under.x + 20, win.under.y + 20)
+        tryVerify(function() { return win.underTip.shown }, 2000)
         win.destroy()
     }
 }
