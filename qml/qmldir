@@ -19,3 +19,4 @@ Card 1.0 Card.qml
 StateRow 1.0 StateRow.qml
 PanelStateCard 1.0 PanelStateCard.qml
 PanelSection 1.0 PanelSection.qml
+Tooltip 1.0 Tooltip.qml

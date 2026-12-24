@@ -10,7 +10,7 @@ Rectangle {
   color: Ui.Theme.background
 
   function scrollTo(name) {
-    var map = { "Avatar": avatarSection, "TextField": textFieldSection, "Button": buttonSection, "IconButton": iconButtonSection, "Chip": chipSection, "Select": selectSection, "SegmentedControl": segmentedSection, "Row": rowSection, "Card": cardSection, "Toggle": toggleSection, "Slider": sliderSection };
+    var map = { "Avatar": avatarSection, "TextField": textFieldSection, "Button": buttonSection, "IconButton": iconButtonSection, "Chip": chipSection, "Select": selectSection, "SegmentedControl": segmentedSection, "Row": rowSection, "Card": cardSection, "Toggle": toggleSection, "Slider": sliderSection, "Tooltip": tooltipSection };
     var item = map[name];
     if (item) {
       view.contentItem.contentY = Math.min(item.y, Math.max(0, view.contentHeight - view.availableHeight));
@@ -37,7 +37,7 @@ Rectangle {
         crumb: "Controls"
         title: "Controls"
         description: "Switches, sliders and actions, with every state visible."
-        sections: ["Avatar", "TextField", "Button", "IconButton", "Chip", "Select", "SegmentedControl", "Row", "Card", "Toggle", "Slider"]
+        sections: ["Avatar", "TextField", "Button", "IconButton", "Chip", "Select", "SegmentedControl", "Row", "Card", "Toggle", "Slider", "Tooltip"]
         onSectionClicked: section => scrollTo(section)
       }
 
@@ -776,6 +776,80 @@ Rectangle {
           Layout.fillWidth: true
           Layout.topMargin: 8
           code: "Ui.Slider { value: 0.5; accessibleName: \"Volume\" }"
+        }
+      }
+
+
+      ColumnLayout {
+        id: tooltipSection
+
+        Layout.fillWidth: true
+        spacing: 8
+
+        Text {
+          text: "Tooltip"
+          color: Ui.Theme.foreground
+          font.family: "Inter"
+          font.pixelSize: 22
+          font.weight: Font.DemiBold
+        }
+
+        Text {
+          text: "A dark label for icons that have no text. Hover an icon: it grows out of the icon's edge."
+          color: Ui.Theme.mutedForeground
+          font.family: "Inter"
+          font.pixelSize: 14
+          Layout.fillWidth: true
+        }
+
+        GridLayout {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          columns: 4
+          columnSpacing: 12
+          rowSpacing: 8
+
+          Repeater {
+            model: [{ label: "Bottom", placement: "bottom", icon: "wifi" }, { label: "Top", placement: "top", icon: "bluetooth" }, { label: "Right", placement: "right", icon: "volume-2" }, { label: "Left", placement: "left", icon: "bell" }]
+
+            ColumnLayout {
+              Layout.fillWidth: true
+              spacing: 4
+
+              Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 74
+                radius: 8
+                color: Ui.Theme.elevated
+                border.width: 1
+                border.color: Ui.Theme.border
+
+                Ui.IconButton {
+                  anchors.centerIn: parent
+                  iconName: modelData.icon
+                  accessibleName: modelData.label
+
+                  Ui.Tooltip {
+                    text: modelData.label
+                    placement: modelData.placement
+                  }
+                }
+              }
+
+              Text {
+                text: modelData.placement
+                color: Ui.Theme.mutedForeground
+                font.family: "Inter"
+                font.pixelSize: 12
+              }
+            }
+          }
+        }
+
+        Gallery.CodeSnippet {
+          Layout.fillWidth: true
+          Layout.topMargin: 8
+          code: "Ui.IconButton { iconName: \"wifi\"; accessibleName: \"Wi-Fi\"\n  Ui.Tooltip { text: \"Wi-Fi\"; placement: \"bottom\" } }"
         }
       }
 
