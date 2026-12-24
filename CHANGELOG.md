@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0](https://github.com/noir-desktop/noir-ui/compare/v0.12.0...v0.13.0) (2026-12-24)
+
+
+### Features
+
+* **qml:** add a dark animated Tooltip for icons without a label ([f245c45](https://github.com/noir-desktop/noir-ui/commit/f245c45395f59dbeaff2b2646289a8165edc3612))
+* **qml:** let Tooltip show rows and serve many items, and name icon buttons on hover ([40e068b](https://github.com/noir-desktop/noir-ui/commit/40e068b567ac0030a624efb9aebf5cb0942b5916))
+
+
+### Bug Fixes
+
+* **qml:** keep the Tooltip above hover-enabled siblings so it sees the pointer ([2edb715](https://github.com/noir-desktop/noir-ui/commit/2edb715556eaaa069794f2181c3a3d90e6d77407))
+* **qml:** keep the Tooltip from swallowing clicks on its control ([33f2976](https://github.com/noir-desktop/noir-ui/commit/33f29760875f5723a66c90fa9239db5b8ab49a09))
+
 ## [0.12.0](https://github.com/noir-desktop/noir-ui/compare/v0.11.0...v0.12.0) (2026-12-23)
 
 
