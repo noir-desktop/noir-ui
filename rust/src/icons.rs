@@ -4,6 +4,7 @@ pub const ICONS: &[(&str, &str)] = &[
     ("app-window", include_str!("../../icons/app-window.svg")),
     ("arrow-down-up", include_str!("../../icons/arrow-down-up.svg")),
     ("arrow-right", include_str!("../../icons/arrow-right.svg")),
+    ("arrow-up", include_str!("../../icons/arrow-up.svg")),
     ("asterisk", include_str!("../../icons/asterisk.svg")),
     ("audio-waveform", include_str!("../../icons/audio-waveform.svg")),
     ("battery", include_str!("../../icons/battery.svg")),

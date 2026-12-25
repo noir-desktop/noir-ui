@@ -2,7 +2,7 @@
 
 Shared visual library for all Noir apps, in QML and Rust.
 
-It ships the design tokens (palette, syntax roles, motion, shape), the 100 Lucide icons, the shared QML core and the stylesheet renderer the Noir apps use. Anything can still change between releases.
+It ships the design tokens (palette, syntax roles, motion, shape), the 101 Lucide icons, the shared QML core and the stylesheet renderer the Noir apps use. Anything can still change between releases.
 
 ## Why
 
@@ -57,7 +57,7 @@ let step: u32 = motion::CASCADE_STEP_MS; // 30
 - `tokens/`: the source of truth.
 - `qml/`: the generated `Tokens` singleton plus the hand-written `Theme` and `Motion` singletons, the motion components (`Reveal`, `EaseNumber`, `EaseColor`), the shared controls and `lib/motion.js` (see [docs/components.md](docs/components.md)).
 - `rust/`: the generated crate (`src/tokens.rs`, `src/icons.rs`).
-- `icons/`: the 100 Lucide icons, normalized to one canonical `<svg>` form, with the `LICENSE`.
+- `icons/`: the 101 Lucide icons, normalized to one canonical `<svg>` form, with the `LICENSE`.
 - `scripts/`: the generator (`build`, with `qml.sh`, `rust.sh` and shared `jq` helpers in `lib/`).
 - `tests/`: `bats` suites. `tests/build.bats` fails when a committed output differs from a fresh build.
 

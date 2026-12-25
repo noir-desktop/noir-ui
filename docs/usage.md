@@ -47,7 +47,7 @@ let css = noir_ui::css::render(
 );
 ```
 
-Read an icon in Rust (one of the 100 Lucide SVGs in `icons/`, by kebab-case name):
+Read an icon in Rust (one of the 101 Lucide SVGs in `icons/`, by kebab-case name):
 
 ```rust
 let moon = noir_ui::icons::svg("moon").expect("noir-ui icon set has moon");

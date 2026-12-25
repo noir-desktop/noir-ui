@@ -63,7 +63,7 @@ TestCase {
     var loader = findByName(gallery, "gallery-page-loader");
     tryCompare(loader, "status", Loader.Ready);
     var count = findByName(loader.item, "gallery-icon-count");
-    tryCompare(count, "text", "96 icons");
+    tryCompare(count, "text", "101 icons");
     loader.item.filter = "wifi";
     tryCompare(count, "text", "5 icons");
     loader.item.filter = "not-an-icon";
