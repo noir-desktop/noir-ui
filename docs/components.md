@@ -105,13 +105,24 @@ Ui.Icon { name: "moon"; tint: Ui.Theme.foreground }
 Single-line input (32 px tall, Inter 13). Properties: `variant`
 (`"outlined"` with an 8 px radius, `"embedded"` as a pill with a leading
 icon and no rest border), `iconName`, `error` (destructive border at rest),
-`clearable` (shows an `x` button that clears without losing focus).
+`clearable` (shows an `x` button that clears without losing focus). The
+`"pill"` variant is the 44 px sign-in field: a 1 px border (`Theme.border` at
+rest, `Theme.primary` on focus, `Theme.destructive` on `error`), a 16 px
+leading icon and an optional 28 px round action. Set `actionIcon` to show it,
+`actionEnabled` to turn it from the dim border fill into the primary fill, and
+`actionName` for its accessible name; it emits `actionTriggered`.
 `Accessible.name` defaults to `placeholderText`. Reads `Theme.elevated`,
 `Theme.outline`, `Theme.primary`, `Theme.destructive`,
 `Theme.mutedForeground` and `Theme.primaryForeground`.
 
 ```qml
 Ui.TextField { placeholderText: "Search"; variant: "embedded"; iconName: "search" }
+Ui.TextField {
+  variant: "pill"; iconName: "lock"; placeholderText: "Enter your password"
+  echoMode: TextInput.Password
+  actionIcon: "arrow-up"; actionName: "Sign in"; actionEnabled: text !== ""
+  onActionTriggered: signIn()
+}
 ```
 
 ## Toggle
