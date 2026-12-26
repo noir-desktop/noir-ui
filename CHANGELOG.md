@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.14.0](https://github.com/noir-desktop/noir-ui/compare/v0.13.0...v0.14.0) (2026-12-26)
+
+
+### Features
+
+* **icons:** add the arrow-up icon ([2c539d8](https://github.com/noir-desktop/noir-ui/commit/2c539d8b050b19caf2e2b0796c890f44423c545b))
+* **textfield:** add the pill variant with a round action button ([86c6c9a](https://github.com/noir-desktop/noir-ui/commit/86c6c9a442b7f93ed6e34cf3dc38e2f8233d3f1c))
+
 ## [0.13.0](https://github.com/noir-desktop/noir-ui/compare/v0.12.0...v0.13.0) (2026-12-24)
 
 
